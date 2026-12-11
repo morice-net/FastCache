@@ -11,12 +11,12 @@ class ReplaceImageInText : public Downloador
     Q_OBJECT
     QML_ELEMENT
 
-public:    
+public:
     explicit ReplaceImageInText(Downloador *parent = nullptr);
     ~ReplaceImageInText() ;
     QJsonDocument replaceUrlImageToPath(const QString &geocode , const QJsonDocument &dataJsonDoc , const bool &saveImage);
     QJsonDocument replaceUrlImageToPathLabCache(const QString &geocode , const QJsonDocument &dataJsonDoc , const bool &saveImage);
-    void removeDir(const QString &geocode);    
+    void removeDir(const QString &geocode);
 
 private:
     QString m_dir = "./ImagesRecorded/";

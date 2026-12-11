@@ -12,6 +12,7 @@ QString AppConfig::m_googleGeocodeApiKey;
 QString AppConfig::m_consumerKey;
 QString AppConfig::m_consumerSecret;
 QString AppConfig::m_redirectUri;
+QString AppConfig::m_labConsumerKey;
 
 void AppConfig::load()
 {
@@ -34,6 +35,8 @@ void AppConfig::load()
     m_consumerKey = obj["consumer_key"].toString();
     m_consumerSecret = obj["consumer_secret"].toString();
     m_redirectUri = obj["redirect_uri"].toString();
+
+    m_labConsumerKey = obj["lab_consumer_key"].toString();
 }
 
 QString AppConfig::googleTranslateApiKey() { return m_googleTranslateApiKey; }
@@ -43,3 +46,5 @@ QString AppConfig::googleGeocodeApiKey() { return m_googleGeocodeApiKey; }
 QString AppConfig::consumerKey() { return m_consumerKey; }
 QString AppConfig::consumerSecret() { return m_consumerSecret; }
 QString AppConfig::redirectUri() { return m_redirectUri; }
+
+QString AppConfig::labConsumerKey() { return m_labConsumerKey; }

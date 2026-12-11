@@ -20,6 +20,7 @@ public:
 
     virtual void sendPostRequest(const QString &requestName, const QJsonObject &parameters , QString token);
     virtual void sendGetRequest(const QString &requestName , QString token);
+    virtual void sendLabGetRequest(const QString &requestName);
     virtual void sendPutRequest(const QString &requestName ,const QByteArray &data, QString token);
     virtual void sendDeleteRequest(const QString &requestName, QString token);
     virtual void parseJson(const QJsonDocument &dataJsonDoc) = 0;

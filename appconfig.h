@@ -15,6 +15,8 @@ public:
     static QString consumerSecret();
     static QString redirectUri();
 
+    static QString labConsumerKey();
+
 private:
     static QString m_googleTranslateApiKey;
     static QString m_googleMapsApiKey;
@@ -23,4 +25,6 @@ private:
     static QString m_consumerKey;
     static QString m_consumerSecret;
     static QString m_redirectUri;
+
+    static QString m_labConsumerKey;
 };

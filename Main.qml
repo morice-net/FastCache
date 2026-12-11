@@ -382,7 +382,6 @@ Window {
         FullCachesRecorded {
             id: fullCachesRecorded
             onStateChanged: {
-                // User name in fullcachesrecorded
                 fullCachesRecorded.userName = userInfo.name
                 toast.visible = fullCachesRecorded.state !== "loading";
                 if(fullCachesRecorded.state !== "OK") {
@@ -403,6 +402,7 @@ Window {
         FullLabCachesRecorded {
             id: fullLabCachesRecorded
             onStateChanged: {
+                fullLabCachesRecorded.userName = userInfo.name
                 toast.visible = fullLabCachesRecorded.state !== "loading";
                 if(fullLabCachesRecorded.state !== "OK") {
                     if(fullLabCachesRecorded.state === "timeOutConnection") {

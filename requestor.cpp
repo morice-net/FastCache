@@ -1,4 +1,5 @@
 #include "requestor.h"
+#include "appconfig.h"
 
 Requestor::Requestor(QObject *parent)
     : QObject(parent)
@@ -46,6 +47,25 @@ void Requestor::sendGetRequest(const QString &requestName , QString token)
         m_requests.first().process(m_networkManager);
     }
 }
+
+void Requestor::sendLabGetRequest(const QString &requestName)
+{
+    QUrl uri("https://labs-api.geocaching.com/api/" + requestName);
+    QNetworkRequest request;
+    request.setUrl(uri);
+    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+    request.setRawHeader("Accept", "application/json");
+    request.setRawHeader("X-Consumer-Key", AppConfig::labConsumerKey().toUtf8() );
+    // Store the request
+    m_requests.append(AllRequest{AllRequest::Get, request});
+    setRequestsLength(m_requests.size());
+    // In case we are not already processing a request, trigger it
+    if (m_requests.size() == 1)
+    {
+        m_requests.first().process(m_networkManager);
+    }
+}
+
 
 void Requestor::sendPutRequest(const QString &requestName , const QByteArray &data , QString token)
 {

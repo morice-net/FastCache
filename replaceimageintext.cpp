@@ -99,13 +99,13 @@ QJsonDocument ReplaceImageInText::replaceUrlImageToPathLabCache(const QString &g
 
     // replace in "keyImageUrlFile" of recorded cache
     QString path = "";
-    QString url = cacheJson["keyImageUrl"].toString();
+    QString url = cacheJson["KeyImageUrl"].toString();
     path = dir.absolutePath() + "/keyImageUrl";
     qDebug()<<"key image url: "<< url;
     qDebug()<<"path: "<< path;
     if(saveImage)
         downloadFile(QUrl(url), "", path);
-    cacheJson.insert("keyImageUrlFile" , "file:" + path);
+    cacheJson.insert("KeyImageUrlFile" , "file:" + path);
 
     // replace in "stages" of recorded cache
     int i = 1;
@@ -114,10 +114,10 @@ QJsonDocument ReplaceImageInText::replaceUrlImageToPathLabCache(const QString &g
     QJsonArray array;
     QJsonObject obj;
 
-    QJsonArray stages = cacheJson["stages"].toArray();
+    QJsonArray stages = cacheJson["GeocacheSummaries"].toArray();
     for (const QJsonValue &stage: std::as_const(stages))
     {
-        url = stage["stageImageUrl"].toString();
+        url = stage["KeyImageUrl"].toString();
         path = dir.absolutePath() + "/stage-" + QString::number(i);
         qDebug()<<"stage:  "<<url;
         qDebug()<<"path: "<< path;
@@ -128,7 +128,7 @@ QJsonDocument ReplaceImageInText::replaceUrlImageToPathLabCache(const QString &g
         array.append(obj);
         i += 1;
     }
-    cacheJson.insert("stages" , array);
+    cacheJson.insert("GeocacheSummaries" , array);
     jsonDoc.setObject(cacheJson);
     qDebug()<<jsonDoc;
     return jsonDoc;
