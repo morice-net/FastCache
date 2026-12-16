@@ -357,6 +357,7 @@ Window {
         FullLabCacheRetriever {
             id: fullLabCacheRetriever
             onStateChanged: {
+                fullLabCacheRetriever.userName = userInfo.name
                 if(fullLabCacheRetriever.state === "loading")
                     previousViewState[0] = viewState
                 if(fullLabCacheRetriever.state !== "loading" && fullLabCacheRetriever.state === "OK")
@@ -374,8 +375,8 @@ Window {
             }
             Component.onCompleted: {
                 fullLabCacheRetriever.updateFullCache(fullCache)
-                listCachesObject(cachesSingleList)
                 fullLabCacheRetriever.updateReplaceImageInText(replaceImageInText)
+
             }
         }
 

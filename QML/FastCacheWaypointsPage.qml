@@ -113,7 +113,7 @@ Item {
 
                             Binding on source {
                                 when: true
-                                value: fullCache.imagesUrl[index + 1]
+                                value: fullCache.imagesUrl[index]
                             }
                             sourceSize.width: waypoints.width * 0.5
                         }

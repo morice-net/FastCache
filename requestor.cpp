@@ -56,6 +56,7 @@ void Requestor::sendLabGetRequest(const QString &requestName)
     request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
     request.setRawHeader("Accept", "application/json");
     request.setRawHeader("X-Consumer-Key", AppConfig::labConsumerKey().toUtf8() );
+
     // Store the request
     m_requests.append(AllRequest{AllRequest::Get, request});
     setRequestsLength(m_requests.size());
@@ -65,7 +66,6 @@ void Requestor::sendLabGetRequest(const QString &requestName)
         m_requests.first().process(m_networkManager);
     }
 }
-
 
 void Requestor::sendPutRequest(const QString &requestName , const QByteArray &data , QString token)
 {
@@ -178,6 +178,7 @@ void Requestor::onReplyFinished(QNetworkReply *reply)
 
     // code http
     int code = statusCode.toInt();
+
     if (code == 429)
     {
         // rate limit

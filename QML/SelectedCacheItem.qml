@@ -164,6 +164,7 @@ Rectangle {
                     if(fullCache.geocode.substring(0,2) === "GC" )  //cache GC..
                         fullCacheRetriever.parseJson(sqliteStorage.readColumnJson("fullcache" , fullCache.geocode ))
                     else {
+                        fullLabCacheRetriever.setToken(connector.tokenKey)  //  retrieve token
                         fullLabCacheRetriever.parseJson(sqliteStorage.readColumnJson("fullcache" , fullCache.geocode )) // lab cache
                     }
                 } else {

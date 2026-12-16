@@ -17,6 +17,7 @@ Item {
         if(fullCache.type === "labCache" && main.listState !== "recorded") {  //lab cache not recorded
             fullLabCacheRetriever.sendRequest(connector.tokenKey)
         } else if(fullCache.type === "labCache" && main.listState === "recorded") { //lab cache recorded
+            fullLabCacheRetriever.setToken(connector.tokenKey)  //  retrieve token
             fullLabCacheRetriever.parseJson(sqliteStorage.readColumnJson("fullcache" , fullCache.geocode ))
         }
     }
@@ -295,7 +296,6 @@ Item {
 
         Row {
             spacing: 15
-            visible: fullCache.type !== "labCache"
 
             Text {
                 width: fastCache.width * 0.25
