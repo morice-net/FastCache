@@ -358,10 +358,14 @@ Window {
             id: fullLabCacheRetriever
             onStateChanged: {
                 fullLabCacheRetriever.userName = userInfo.name
-                if(fullLabCacheRetriever.state === "loading")
-                    previousViewState[0] = viewState
-                if(fullLabCacheRetriever.state !== "loading" && fullLabCacheRetriever.state === "OK")
-                    viewState = "fullcache"
+                if(fullLabCacheRetriever.state === "loading")  {
+                    if (main.viewState !== "fullcache") {
+                        previousViewState[0] = main.viewState
+                    }
+                }
+                if (fullLabCacheRetriever.state === "OK") {
+                    main.viewState = "fullcache"
+                }
                 if(fullLabCacheRetriever.state !== "loading" && fullLabCacheRetriever.state !== "OK") {
                     toast.visible = true;
                     if(fullLabCacheRetriever.state === "timeOutConnection") {
