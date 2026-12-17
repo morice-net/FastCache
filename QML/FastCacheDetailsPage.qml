@@ -419,10 +419,6 @@ Item {
             sourceHeight: 30
             onClicked: {
                 fullCache.launchApplication(fullCache.shortDescription)
-
-
-
-
                 adventureLabLaunched = true
             }
         }
