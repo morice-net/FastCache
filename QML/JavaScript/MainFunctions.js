@@ -195,11 +195,6 @@ function downloadTiles() {
 }
 
 function keyBackEscape() {
-
-
-
-
-
     if (coordinatesBox.opened) {
         coordinatesBox.close()
     } else if (userWaypoint.opened) {
