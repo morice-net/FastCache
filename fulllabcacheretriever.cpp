@@ -130,11 +130,11 @@ void FullLabCacheRetriever::parseJson(const QJsonDocument &dataJsonDoc){
 
         }
         m_fullCache->setOwner(dataJsonDoc["OwnerUsername"].toString());
-        m_fullCache->setShortDescription(dataJsonDoc["Description"].toString());
+        m_fullCache->setShortDescription(dataJsonDoc["DeepLink"].toString());
         m_keyImageUrl = dataJsonDoc["KeyImageUrl"].toString();
 
         QString description = "<center><strong>"  + m_fullCache->name() + "</strong></center><br />" +
-                              m_fullCache->shortDescription() +
+                              dataJsonDoc["Description"].toString() +
                               "<br /><center><strong>" + m_fullCache->owner() + "</strong></center>";
         m_fullCache->setLongDescription(description);
         if(dataJsonDoc["AdventureType"].toInt() == 0) {
