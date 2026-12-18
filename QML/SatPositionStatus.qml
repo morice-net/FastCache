@@ -15,7 +15,7 @@ Rectangle {
 
     height: rootLayout.implicitHeight + rootLayout.anchors.bottomMargin
 
-    RowLayout {
+    ColumnLayout {
         id: rootLayout
         anchors {
             left: parent.left
@@ -48,7 +48,7 @@ Rectangle {
                 Text {
                     text: qsTr("Position courante")
                     font.family: localFont.name
-                    font.pointSize: 15
+                    font.pointSize: 17
                     color: Palette.greenSea()
                     Layout.alignment: Qt.AlignHCenter
                     Layout.columnSpan: 2
@@ -57,7 +57,7 @@ Rectangle {
                 Text {
                     text: qsTr("lat:")
                     font.family: localFont.name
-                    font.pointSize: 13
+                    font.pointSize: 15
                     color: Palette.greenSea()
                     leftPadding: 5
                 }
@@ -66,14 +66,14 @@ Rectangle {
                     id: latValue
                     text: qsTr("N/A")
                     font.family: localFont.name
-                    font.pointSize: 12
+                    font.pointSize: 15
                     color: Palette.greenSea()
                 }
 
                 Text {
                     text: qsTr("lon:")
                     font.family: localFont.name
-                    font.pointSize: 13
+                    font.pointSize: 15
                     color: Palette.greenSea()
                     leftPadding: 5
                 }
@@ -82,14 +82,14 @@ Rectangle {
                     id: lonValue
                     text: qsTr("N/A")
                     font.family: localFont.name
-                    font.pointSize: 12
+                    font.pointSize: 15
                     color: Palette.greenSea()
                 }
 
                 Text {
                     text: qsTr("altitude:")
                     font.family: localFont.name
-                    font.pointSize: 13
+                    font.pointSize: 15
                     color: Palette.greenSea()
                     leftPadding: 5
                 }
@@ -98,14 +98,14 @@ Rectangle {
                     id: altValue
                     text: qsTr("N/A")
                     font.family: localFont.name
-                    font.pointSize: 12
+                    font.pointSize: 15
                     color: Palette.greenSea()
                 }
 
                 Text {
                     text: qsTr("vitesse:")
                     font.family: localFont.name
-                    font.pointSize: 13
+                    font.pointSize: 15
                     color: Palette.greenSea()
                     leftPadding: 5
                 }
@@ -114,14 +114,14 @@ Rectangle {
                     id: speedValue
                     text: qsTr("N/A")
                     font.family: localFont.name
-                    font.pointSize: 12
+                    font.pointSize: 15
                     color: Palette.greenSea()
                 }
 
                 Text {
                     text: qsTr("précision:")
                     font.family: localFont.name
-                    font.pointSize: 13
+                    font.pointSize: 15
                     color: Palette.greenSea()
                     leftPadding: 5
                 }
@@ -130,7 +130,7 @@ Rectangle {
                     id: precisionValue
                     text: qsTr("N/A")
                     font.family: localFont.name
-                    font.pointSize: 12
+                    font.pointSize: 15
                     color: Palette.greenSea()
                 }
             }
@@ -138,7 +138,7 @@ Rectangle {
 
         Rectangle {
             Layout.fillWidth: true
-            Layout.preferredHeight: rectangle.Layout.preferredHeight
+            Layout.preferredHeight: 90
             border {
                 color: Palette.greenSea()
                 width: 1
@@ -156,7 +156,7 @@ Rectangle {
                 Text {
                     text: qsTr("Statut")
                     font.family: localFont.name
-                    font.pointSize: 15
+                    font.pointSize: 17
                     color: Palette.greenSea()
                     Layout.alignment: Qt.AlignHCenter
                 }
@@ -165,7 +165,7 @@ Rectangle {
                     id: statusValue
                     text: qsTr("N/A")
                     font.family: localFont.name
-                    font.pointSize: 12
+                    font.pointSize: 15
                     color: Palette.greenSea()
                     wrapMode: Text.WordWrap
                     Layout.alignment: Qt.AlignHCenter

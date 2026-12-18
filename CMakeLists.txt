@@ -35,7 +35,6 @@ qt_add_qml_module(appFastCache
     VERSION 1.0
 
     SOURCES
-    bluetoothgps.h bluetoothgps.cpp
     cachessinglelist.h  cachessinglelist.cpp
     cachesbbox.h cachesbbox.cpp
     adventurelabcachesretriever.h adventurelabcachesretriever.cpp

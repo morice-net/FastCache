@@ -55,10 +55,7 @@ Window {
     property int userLogImagesLoaded: - 1 // number of images of a user log downloaded
 
     // gps and magnetic compass
-    property bool externalSource: false  // gps bluetooth
-    property var locationSource: externalSource ? externalLocation.coordinate : currentPosition.position.coordinate
-    property double externalLatitude: 0.0
-    property double externalLongitude: 0.0
+    property var locationSource: currentPosition.position.coordinate
     property bool hasCompass: true // magnetic compass or not
     property int azimutDevice: 0  // used by magnetic compass
     property double gpsHeading: 0   // used by gps and magnetic compass
@@ -96,22 +93,6 @@ Window {
         FastSettings { id: settings }
 
         Translate { id: translateText }
-
-        Location {
-            id: externalLocation
-            coordinate {
-                latitude: externalLatitude
-                longitude: externalLongitude
-            }
-            onCoordinateChanged: {
-                main.positionUpdated() //signal
-                Functions.updateMode() // mode gps or magnetic compass
-                Functions.calculateGpsHeading()  // Updates gpsHeading
-                fastList.sortByDistance() // dynamically sort the list by distance if necessary
-                if(!fastMap.mapNorth)  // map not oriented to north
-                    fastMap.mapItem.bearing = externalLocation.coordinate.azimuthTo(QtPositioning.coordinate(fastCache.goalLat , fastCache.goalLon))
-            }
-        }
 
         PositionSource {
             id: currentPosition

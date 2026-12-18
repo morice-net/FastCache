@@ -1,4 +1,3 @@
-#include "bluetoothgps.h"
 
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
