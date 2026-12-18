@@ -226,50 +226,64 @@ function keyBackEscape() {
 }
 
 // used by magnetic compass and gps
+function normalizeAngle(angle) {
+    return ((angle % 360) + 360) % 360;
+}
+
+function shortestAngleDelta(from, to) {
+    return (((to - from + 180) % 360) + 360) % 360 - 180;
+}
+
 function shortestAngle(from, to) {
-    let diff = (to - from + 540) % 360 - 180
-    return from + diff
+    return from + shortestAngleDelta(from, to);
+}
+
+function smoothAngle(current, target, factor = 0.2) {
+    let delta = shortestAngleDelta(current, target);
+    if (Math.abs(delta) > 175) {
+        delta = Math.abs(delta);
+    }
+    return normalizeAngle(current + delta * factor);
 }
 
 function updateMode() {
-    if (!hasCompass) {
-        navigationMode = true //gps
-        return
-    }
-    if (speed > speedThreshold) {
-        navigationMode = true  //gps
-    } else {
-        navigationMode = false  //magnetic compass
-    }
+    navigationMode = !hasCompass || speed > speedThreshold;
 }
 
 function calculateGpsBearing() {
-    if (lastLatitude === 0 && lastLongitude === 0) {
-        lastLatitude = locationSource.latitude
-        lastLongitude = locationSource.longitude
-        return gpsBearing
-    }
-    let dLon = (locationSource.longitude - lastLongitude) * Math.PI / 180
-    let lat1 = lastLatitude * Math.PI / 180
-    let lat2 = locationSource.latitude * Math.PI / 180
+    const currentLat = locationSource.latitude;
+    const currentLon = locationSource.longitude;
 
-    let y = Math.sin(dLon) * Math.cos(lat2)
-    let x = Math.cos(lat1) * Math.sin(lat2) -  Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon)
-    let bearing = Math.atan2(y, x) * 180 / Math.PI
-    lastLatitude = locationSource.latitude
-    lastLongitude = locationSource.longitude
-    return (bearing + 360) % 360
+    if ((lastLatitude === 0 && lastLongitude === 0) ||
+            (lastLatitude === currentLat && lastLongitude === currentLon)) {
+        lastLatitude = currentLat;
+        lastLongitude = currentLon;
+        return gpsBearing;
+    }
+    const dLon = (currentLon - lastLongitude) * Math.PI / 180;
+    const lat1 = lastLatitude * Math.PI / 180;
+    const lat2 = currentLat * Math.PI / 180;
+
+    const y = Math.sin(dLon) * Math.cos(lat2);
+    const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon);
+    const bearing = Math.atan2(y, x) * 180 / Math.PI;
+
+    lastLatitude = currentLat;
+    lastLongitude = currentLon;
+
+    return normalizeAngle(bearing);
 }
 
 function calculateGpsHeading() {
     if (navigationMode || !hasCompass) {
-        gpsBearing = gpsBearing * 0.8 + calculateGpsBearing() * 0.2
-        gpsHeading = gpsBearing
+        const newBearing = calculateGpsBearing();
+        gpsBearing = smoothAngle(gpsBearing, newBearing, 0.2);
+        gpsHeading = gpsBearing;
     } else {
-        gpsHeading = azimutDevice
+        gpsHeading = smoothAngle(gpsHeading, azimutDevice, 0.3);
     }
-    gpsHeading = (gpsHeading + 360) % 360
 }
+
 
 
 

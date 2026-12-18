@@ -62,7 +62,16 @@ Item {
                 source: "../Image/Compass/compass_rose.png"
                 scale: 0.72
 
-                Behavior on rotation { NumberAnimation { duration: 1000 } }
+                Behavior on rotation {
+                    NumberAnimation {
+                        duration: 200
+                        onRunningChanged: {
+                            if (!running) {
+                                compassRose.rotation = Functions.normalizeAngle(compassRose.rotation)
+                            }
+                        }
+                    }
+                }
             }
 
             Image {
@@ -71,7 +80,16 @@ Item {
                 source: "../Image/Compass/compass_arrow.png"
                 scale: 0.72
 
-                Behavior on rotation { NumberAnimation { duration: 1000 } }
+                Behavior on rotation {
+                    NumberAnimation {
+                        duration: 200
+                        onRunningChanged: {
+                            if (!running) {
+                                compassArrow.rotation = Functions.normalizeAngle(compassArrow.rotation)
+                            }
+                        }
+                    }
+                }
             }
         }
     }
@@ -130,9 +148,9 @@ Item {
         let azimutToTarget = locationSource.azimuthTo(goalLocation.coordinate)
         if (isNaN(azimutToTarget))
             return
-        azimutToTarget = (azimutToTarget + 360) % 360
+        azimutToTarget = Functions.normalizeAngle(azimutToTarget)
 
-        let targetRoseRotation = - gpsHeading
+        let targetRoseRotation = -main.gpsHeading
         let targetArrowRotation = targetRoseRotation + azimutToTarget
         compassRose.rotation = Functions.shortestAngle(compassRose.rotation, targetRoseRotation)
         compassArrow.rotation = Functions.shortestAngle(compassArrow.rotation, targetArrowRotation)
@@ -145,7 +163,13 @@ Item {
         return fullCache.geocode
     }
 
-    Component.onCompleted: {
-        main.positionUpdated.connect(updateRotation)
+    Connections {
+        target: main
+        function onGpsHeadingChanged() {
+            updateRotation()
+        }
+        function onPositionUpdated() {
+            updateRotation()
+        }
     }
 }

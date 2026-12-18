@@ -118,6 +118,13 @@ Window {
             updateInterval: 1000
             active: true
             onPositionChanged: {
+                if (position.speedValid) {
+                    main.speed = position.speed
+                } else {
+                    main.speed = 0
+                }
+                Functions.updateMode()
+                Functions.calculateGpsHeading()
                 main.positionUpdated() //signal
                 Functions.updateMode() // mode gps or magnetic compass
                 Functions.calculateGpsHeading()  // Updates gpsHeading
@@ -737,9 +744,19 @@ Window {
             id: compass
             active: true // turn the compass on
             dataRate: 1
+            onConnectedToBackendChanged: {
+                main.hasCompass = connectedToBackend
+                Functions.updateMode()
+            }
             onReadingChanged: {
-                hasCompass = reading.azimuth !== undefined ? true : false
-                azimutDevice = reading.azimuth !== undefined ? reading.azimuth.toFixed(0) : 0
+                if (!reading || reading.azimuth === undefined) {
+                    return
+                }
+                main.hasCompass = true
+                main.azimutDevice = reading.azimuth
+                if (!main.navigationMode) {
+                    Functions.calculateGpsHeading()
+                }
             }
         }
 

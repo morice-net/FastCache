@@ -229,21 +229,37 @@ Map {
             scale: 1.2
             source: "../Image/Compass/compass_mini.png"
 
-            Behavior on rotation { NumberAnimation { duration: 1000 } }
+            Behavior on rotation {
+                NumberAnimation {
+                    duration: 200
+                    onRunningChanged: {
+                        if (!running) {
+                            smallCompassNeedle.rotation = Functions.normalizeAngle(smallCompassNeedle.rotation)
+                        }
+                    }
+                }
+            }
         }
 
         function updateRotation() {
-            if (fastCache === undefined || isNaN(locationSource.latitude) || isNaN(locationSource.longitude) )
+            if (!littleCompass.visible || fastCache === undefined || isNaN(locationSource.latitude) || isNaN(locationSource.longitude))
                 return
             let azimutToTarget = locationSource.azimuthTo(QtPositioning.coordinate(fastCache.goalLat , fastCache.goalLon))
             if (isNaN(azimutToTarget))
                 return
-            azimutToTarget = (azimutToTarget + 360) % 360
-            let targetCompassNeedleRotation = - gpsHeading  + azimutToTarget
-            smallCompassNeedle.rotation = Functions.shortestAngle(smallCompassNeedle.rotation , targetCompassNeedleRotation)
+            azimutToTarget = Functions.normalizeAngle(azimutToTarget)
+            let targetCompassNeedleRotation = azimutToTarget - main.gpsHeading
+            smallCompassNeedle.rotation = Functions.shortestAngle(smallCompassNeedle.rotation, targetCompassNeedleRotation)
         }
-        Component.onCompleted: {
-            main.positionUpdated.connect(updateRotation)
+
+        Connections {
+            target: main
+            function onGpsHeadingChanged() {
+                littleCompass.updateRotation()
+            }
+            function onPositionUpdated() {
+                littleCompass.updateRotation()
+            }
         }
     }
 

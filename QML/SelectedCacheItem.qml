@@ -221,21 +221,38 @@ Rectangle {
             anchors.right: parent.right
             source: "../Image/Compass/compass_mini.png"
 
-            Behavior on rotation { NumberAnimation { duration: 1000 } }
+            Behavior on rotation {
+                NumberAnimation {
+                    duration: 200
+                    onRunningChanged: {
+                        if (!running) {
+                            smallCompassNeedle.rotation = Functions.normalizeAngle(smallCompassNeedle.rotation)
+                        }
+                    }
+                }
+            }
         }
 
         function updateRotation() {
-            if (selectedCache === undefined || isNaN(locationSource.latitude) || isNaN(locationSource.longitude) )
+            if (!selectedCacheItem.visible || !selectedCache || !selectedCacheLocation.coordinate.isValid ||
+                    isNaN(locationSource.latitude) || isNaN(locationSource.longitude))
                 return
             let azimutToTarget = locationSource.azimuthTo(selectedCacheLocation.coordinate)
             if (isNaN(azimutToTarget))
                 return
-            azimutToTarget = (azimutToTarget + 360) % 360
-            let targetCompassNeedleRotation = - gpsHeading  + azimutToTarget
-            smallCompassNeedle.rotation = Functions.shortestAngle(smallCompassNeedle.rotation , targetCompassNeedleRotation)
+            azimutToTarget = Functions.normalizeAngle(azimutToTarget)
+            let targetCompassNeedleRotation = azimutToTarget - main.gpsHeading
+            smallCompassNeedle.rotation = Functions.shortestAngle(smallCompassNeedle.rotation, targetCompassNeedleRotation)
         }
-        Component.onCompleted: {
-            main.positionUpdated.connect(updateRotation)
+
+        Connections {
+            target: main
+            function onGpsHeadingChanged() {
+                littleCompass.updateRotation()
+            }
+            function onPositionUpdated() {
+                littleCompass.updateRotation()
+            }
         }
     }
 
@@ -247,6 +264,7 @@ Rectangle {
         selectedCache = selectedCacheVar
         selectedCacheSizeField.text = "Taille: " + selectedCacheVar.size
         selectedCacheIconField.type = selectedCacheVar.typeIndex
+        littleCompass.updateRotation()
         if (hideTimer.running)
             hideTimer.restart()
         opacity = 1
