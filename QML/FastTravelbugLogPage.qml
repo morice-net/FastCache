@@ -24,7 +24,7 @@ Item {
 
     onDateInitChanged:{
         dateIso = dateInit
-        logDate.text = "Date  " + new Date(dateIso).toLocaleDateString(Qt.LocaleDate)
+        logDate.text = "Date : " + new Date(dateIso).toLocaleDateString(Qt.locale(), Locale.ShortFormat)
     }
     onTypeLogInitChanged: {
         typeLog = typeLogInit
@@ -78,7 +78,7 @@ Item {
                 anchors.horizontalCenter: parent.horizontalCenter
                 font.family: localFont.name
                 font.pointSize: 18
-                text: "Date  " + new Date().toLocaleDateString(Qt.LocaleDate)
+                text: "Date : " + new Date().toLocaleDateString(Qt.locale(), Locale.ShortFormat)
                 color: Palette.white()
 
                 MouseArea {
@@ -96,7 +96,7 @@ Item {
                 visible: false
                 onDateCalendarChanged:{
                     dateIso = dateCalendar.toISOString()
-                    logDate.text = "Date  " + new Date(dateIso).toLocaleDateString(Qt.LocaleDate)
+                    logDate.text = "Date : " + new Date(dateIso).toLocaleDateString(Qt.locale(), Locale.ShortFormat)
                 }
             }
 
