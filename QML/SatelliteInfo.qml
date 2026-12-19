@@ -150,12 +150,10 @@ Rectangle {
             State {
                 name: "stopped"
                 PropertyChanges {
-                    target: modeButton
-                    text: qsTr("Activer")
+                    modeButton.text: qsTr("Activer")
                 }
                 PropertyChanges {
-                    target: positionAndStatus
-                    statusString: "Animation arrêtée"
+                    positionAndStatus.statusString: "Animation arrêtée"
                 }
                 StateChangeScript {
                     script: page.updateActive(false)
@@ -164,12 +162,10 @@ Rectangle {
             State {
                 name: "running"
                 PropertyChanges {
-                    target: modeButton
-                    text: qsTr("Stop")
+                    modeButton.text: qsTr("Stop")
                 }
                 PropertyChanges {
-                    target: positionAndStatus
-                    statusString: "Animation en cours"
+                    positionAndStatus.statusString: "Animation en cours"
                 }
                 StateChangeScript {
                     script: page.updateActive(true)
