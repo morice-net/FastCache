@@ -25,10 +25,10 @@ Item {
     }
 
     Connections {
-        target: Qt.application
+        target: Application
         function onStateChanged() {
-            console.log("Application state:  " + Qt.application.state)
-            if(Qt.application.state === Qt.ApplicationActive && adventureLabLaunched === true ) { // we return to the main application
+            console.log("Application state:  " + Application.state)
+            if(Application.state === Qt.ApplicationActive && adventureLabLaunched === true ) { // we return to the main application
                 adventureLabLaunched = false
                 if(fullCache.type === "labCache" && main.listState === "recorded") { //lab cache recorded
                     var listGeocode = []
