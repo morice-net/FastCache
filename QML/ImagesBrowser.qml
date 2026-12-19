@@ -1,3 +1,5 @@
+// qmllint disable unqualified
+
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Dialogs
@@ -37,7 +39,7 @@ Rectangle {
         id: scrollView
         focus: true
         clip: true
-        ScrollBar.horizontal.policy: ScrollBar.AlwaysOff      
+        ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
         height: imagesBrowser.height - 10
 
         Column {

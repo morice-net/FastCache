@@ -1,3 +1,5 @@
+// qmllint disable unqualified
+
 import QtQuick
 import QtQuick.Controls
 import QtWebView
@@ -279,8 +281,8 @@ Item {
 
                 FastButtonIcon {
                     id: buttonAdd
-                    visible: fullCache.type !== "labCache"                    
-                    source: "../Image/" + "icon_addText.png"                  
+                    visible: fullCache.type !== "labCache"
+                    source: "../Image/" + "icon_addText.png"
                     sourceWidth: 25
                     sourceHeight: 25
                     onClicked:{
@@ -290,7 +292,7 @@ Item {
 
                 FastButtonIcon {
                     id: buttonDelete
-                    visible: fullCache.type !== "labCache"                   
+                    visible: fullCache.type !== "labCache"
                     source: "../Image/" + "icon_erase.png"
                     sourceWidth: 25
                     sourceHeight: 25

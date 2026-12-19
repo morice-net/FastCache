@@ -1,3 +1,5 @@
+// qmllint disable unqualified
+
 import QtQuick
 
 import "JavaScript/Palette.js" as Palette
@@ -52,7 +54,7 @@ Rectangle {
         height: parent.height * 0.07
         color: Palette.white()
 
-        Text {            
+        Text {
             verticalAlignment: Text.AlignVCenter
             anchors.fill: parent
             font.family: localFont.name
@@ -183,7 +185,7 @@ Rectangle {
         }
         console.log("selected in list:  " + selected)
         return selected
-    }    
+    }
 
     function listGeocodesOnList() {
         var listGeocodes = []

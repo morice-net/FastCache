@@ -1,3 +1,5 @@
+// qmllint disable unqualified
+
 import QtQuick
 import QtQuick.Controls
 
@@ -68,7 +70,7 @@ Item {
                 x: (logPage.width - logDate.width) / 2
                 font.family: localFont.name
                 font.pointSize: 18
-                color: Palette.white()              
+                color: Palette.white()
 
                 MouseArea {
                     anchors.fill: logDate

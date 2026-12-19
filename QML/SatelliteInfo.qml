@@ -1,3 +1,5 @@
+// qmllint disable unqualified
+
 import QtPositioning
 import QtQuick
 import QtQuick.Layouts

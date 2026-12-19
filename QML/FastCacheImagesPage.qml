@@ -1,3 +1,5 @@
+// qmllint disable unqualified
+
 import QtQuick
 import QtQuick.Controls
 
@@ -5,7 +7,7 @@ import "JavaScript/Palette.js" as Palette
 
 Item {
     id: imagesPage
-    clip: true    
+    clip: true
 
     Button {
         id: buttonGoback

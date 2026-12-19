@@ -1,3 +1,5 @@
+// qmllint disable unqualified
+
 import QtQuick
 
 import "JavaScript/Palette.js" as Palette
@@ -5,7 +7,7 @@ import "JavaScript/MainFunctions.js" as Functions
 
 Item {
     id: cacheFilter
-    anchors.fill: parent  
+    anchors.fill: parent
     opacity: 0
     visible: opacity > 0
 
@@ -62,7 +64,7 @@ Item {
             anchors.top: rectangleImage.bottom
             anchors.topMargin: 5
         }
-    }    
+    }
     onVisibleChanged: recordCacheFiltersInSettings()
 
     function recordCacheFiltersInSettings() {

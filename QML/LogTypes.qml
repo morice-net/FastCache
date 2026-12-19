@@ -1,3 +1,5 @@
+// qmllint disable unqualified
+
 import QtQuick
 import QtQuick.Controls
 
@@ -111,7 +113,7 @@ Column {
         }
     }
 
-    RadioButton {        
+    RadioButton {
         id: button4
         implicitHeight: 25
         visible: !(fullCache.owner === userInfo.name)

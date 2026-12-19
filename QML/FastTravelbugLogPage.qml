@@ -1,3 +1,5 @@
+// qmllint disable unqualified
+
 import QtQuick
 import QtQuick.Controls
 
@@ -56,7 +58,7 @@ Item {
     Flickable {
         id: scrollView
         anchors.fill: parent
-        anchors.topMargin: fastMenuHeader.menuIconHeight() + 5        
+        anchors.topMargin: fastMenuHeader.menuIconHeight() + 5
         contentHeight: column.height
         clip : true
 

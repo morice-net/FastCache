@@ -1,3 +1,5 @@
+// qmllint disable unqualified
+
 import QtQuick
 import QtQuick.Controls
 import QtPositioning
@@ -14,7 +16,7 @@ FastPopup {
 
     width: main.width
     height: main.height
-    anchors.centerIn: parent    
+    anchors.centerIn: parent
     backgroundOpacity: 0.9
     onVisibleChanged: geocodeResponse.visible = false
 

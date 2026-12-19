@@ -1,5 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
+// qmllint disable unqualified
+
 import QtPositioning
 
 import "JavaScript/Palette.js" as Palette
@@ -20,23 +22,23 @@ Item {
 
     // closes the menu when you click outside
     MouseArea {
-            anchors.fill: parent           
-            enabled: menu.x === 0
-            onClicked: {                
-                if (!menu.contains(mapToItem(menu, mouse.x, mouse.y))) {
-                    hideMenu()
-                }
-            }            
-            propagateComposedEvents: true            
-            opacity: 0
+        anchors.fill: parent
+        enabled: menu.x === 0
+        onClicked: {
+            if (!menu.contains(mapToItem(menu, mouse.x, mouse.y))) {
+                hideMenu()
+            }
         }
+        propagateComposedEvents: true
+        opacity: 0
+    }
 
     Rectangle {
         id: menu
         width: parent.width * 0.8
         height: parent.height
         color: Palette.white()
-        clip: true               
+        clip: true
         x: -parent.width
 
         Behavior on x { NumberAnimation { duration: 200 } }
@@ -125,7 +127,7 @@ Item {
 
                 MouseArea {
                     anchors.fill: parent
-                    onClicked: {                        
+                    onClicked: {
                         Functions.reconnectAccount()
                     }
                 }
@@ -155,7 +157,7 @@ Item {
 
     function showMenu() {
         console.log("Show menu...")
-        menu.x = 0        
+        menu.x = 0
     }
 
     function hideMenu() {

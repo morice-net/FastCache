@@ -1,4 +1,6 @@
-﻿import QtQuick
+﻿// qmllint disable unqualified
+
+import QtQuick
 import QtQuick.Layouts
 
 import "JavaScript/Palette.js" as Palette
