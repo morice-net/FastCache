@@ -24,9 +24,9 @@ FastPopup {
                 icon.source: "../Image/goback.png"
                 icon.width: 40
                 icon.height: 30
-                onClicked: webLoader.item?.goBack()
+                onClicked: (webLoader.item as WebView)?.goBack()
                 enabled: webLoader.item
-                         && webLoader.item.canGoBack
+                         && (webLoader.item as WebView).canGoBack
                          && backWeb
                 background: Rectangle {
                     implicitWidth: main.width / 2
@@ -39,9 +39,9 @@ FastPopup {
                 icon.source: "../Image/forward.png"
                 icon.width: 40
                 icon.height: 30
-                onClicked: webLoader.item?.goForward()
+                onClicked: (webLoader.item as WebView)?.goForward()
                 enabled: webLoader.item
-                         && webLoader.item.canGoForward
+                         && (webLoader.item as WebView).canGoForward
                 background: Rectangle {
                     implicitWidth: main.width / 2
                     color: "transparent"
