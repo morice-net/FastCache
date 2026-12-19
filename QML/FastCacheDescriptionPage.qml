@@ -16,12 +16,14 @@ Item {
     property bool codedHint: true
     property bool backWeb: false
     property bool forwardWeb: false
+    readonly property WebView currentWebView: webLoader.item as WebView
 
     onDescriptionTextChanged: {
         backWeb = false
         forwardWeb = false
-        if(fullCache.type !== "labCache" && webLoader.item)
-            webLoader.item.loadHtml(descriptionText, "" )
+        if (fullCache.type !== "labCache" && currentWebView) {
+            currentWebView.loadHtml(descriptionText, "")
+        }
     }
 
     onAddLogChanged: {
@@ -63,12 +65,12 @@ Item {
                     icon.width: 40
                     icon.height: 30
                     onClicked:{
-                        webLoader.item?.goBack()
+                        currentWebView?.goBack()
                         console.log("Go Back Web: " + backWeb)
                         console.log("Go Forward Web: " + forwardWeb)
                     }
-                    enabled: webLoader.item
-                             && webLoader.item.canGoBack
+                    enabled: currentWebView
+                             && currentWebView.canGoBack
                              && backWeb
                     background: Rectangle {
                         implicitWidth: descriptionPage.width / 3
@@ -92,12 +94,12 @@ Item {
                     icon.width: 40
                     icon.height: 30
                     onClicked:{
-                        webLoader.item?.goForward()
+                        currentWebView?.goForward()
                         console.log("Go Back Web: " + backWeb)
                         console.log("Go Forward Web: " + forwardWeb)
                     }
-                    enabled: webLoader.item
-                             && webLoader.item.canGoForward
+                    enabled: currentWebView
+                             && currentWebView.canGoForward
                              && forwardWeb
                     background: Rectangle {
                         implicitWidth: descriptionPage.width / 3
@@ -159,8 +161,8 @@ Item {
                         active: webContainer.visible
                         sourceComponent: webComponent
                         onLoaded: {
-                            if (fullCache.type !== "labCache") {
-                                webLoader.item.loadHtml(descriptionText, "")
+                            if (fullCache.type !== "labCache" && currentWebView) {
+                                currentWebView.loadHtml(descriptionText, "")
                             }
                         }
                     }
@@ -239,7 +241,7 @@ Item {
                 textFormat: Text.RichText
                 wrapMode: Text.Wrap
                 font.pointSize: 14
-                onLinkActivated: Qt.openUrlExternally(link)
+                onLinkActivated: (link) => Qt.openUrlExternally(link)
                 text: codedHint ? Qt.btoa(fullCache.hints).substring(0, fullCache.hints.length) : fullCache.hints
 
                 MouseArea {
@@ -331,7 +333,7 @@ Item {
         }
     }
 
-    function imagesCache() {
+    function imagesCache(): void {
         var visible =[];
         for (var i = 0; i < fullCache.imagesName.length; i++) {
             if( i < fullCache.cacheImagesIndex[0]){
