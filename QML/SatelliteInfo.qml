@@ -3,10 +3,8 @@
 import QtPositioning
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
 import FastCache
 
-import "JavaScript/Palette.js" as Palette
 import "JavaScript/MainFunctions.js" as Functions
 
 Rectangle {

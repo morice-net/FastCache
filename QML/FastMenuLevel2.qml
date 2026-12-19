@@ -2,7 +2,6 @@
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
 import QtPositioning
 
 import "JavaScript/Palette.js" as Palette

@@ -1,6 +1,6 @@
-import QtQuick
-import QtQuick.Layouts
 // qmllint disable unqualified
+
+import QtQuick
 
 import QtPositioning
 
