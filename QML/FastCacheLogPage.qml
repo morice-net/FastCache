@@ -27,7 +27,7 @@ Item {
     }
     onDateInitChanged: {
         dateIso = dateInit
-        logDate.text = "Date  " + new Date(dateIso).toLocaleDateString(Qt.LocaleDate)
+        logDate.text = "Date  " + new Date(dateIso).toLocaleDateString(Qt.locale(), Locale.ShortFormat)
     }
     onAddLogChanged: {
         console.log("addLog: " + addLog)
@@ -87,7 +87,7 @@ Item {
                 visible: false
                 onDateCalendarChanged:{
                     dateIso = dateCalendar.toISOString()
-                    logDate.text = "Date  " + new Date(dateIso).toLocaleDateString(Qt.LocaleDate)
+                    logDate.text = "Date  " + dateCalendar.toLocaleDateString(Qt.locale(), Locale.ShortFormat)
                 }
             }
 
