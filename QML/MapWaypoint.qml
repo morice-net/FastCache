@@ -4,6 +4,8 @@ import QtQuick
 import QtLocation
 import QtPositioning
 
+import "JavaScript/Palette.js" as Palette
+
 MapQuickItem {
 
     property int index: 0
@@ -32,6 +34,19 @@ MapQuickItem {
             anchors.fill: parent
             source: "../Image/" + "icon_check.png"
             scale: 0.7
+        }
+
+        Item {
+            visible: fullCache.type === "labCache" && fullCache.adventureType === "sequential" && !fullCache.wptsIsComplete[index]
+            anchors.fill: parent
+
+            Text {
+                anchors.centerIn: parent
+                text: index + 1
+                color: Palette.black()
+                font.bold: true
+                font.pixelSize: parent.height * 0.5
+            }
         }
     }
 }
