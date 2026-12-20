@@ -312,7 +312,7 @@ Item {
                 font.family: localFont.name
                 font.pointSize: 14
                 text: fullCache.owner
-                color: Palette.blueGreen()
+                color:fullCache.type !== "labCache" ? Palette.blueGreen(): Palette.white()
 
                 MouseArea {
                     anchors.fill: parent
