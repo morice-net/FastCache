@@ -81,7 +81,7 @@ Map {
 
     onMapReadyChanged: scale.updateScale(map.toCoordinate(Qt.point(scale.x,scale.y)), map.toCoordinate(Qt.point(scale.x + scale.imageSourceWidth,scale.y)))
     minimumZoomLevel: 6.
-    maximumZoomLevel: 18.
+    maximumZoomLevel: 19.
     onCenterChanged: {
         if(settings.circleMap) {
             deleteCircleRadius()
