@@ -156,6 +156,7 @@ qt_add_qml_module(appFastCache
     Image/forward.png
     Image/goback.png
     Image/heart-green.png
+    Image/icon_cgeo.jpeg
     Image/icon_AdventureLab.png
     Image/icon_addImage.png
     Image/icon_backwards.png
@@ -302,8 +303,7 @@ qt_add_qml_module(appFastCache
     QML/JavaScript/Palette.js
     QML/JavaScript/helper.js
 
-    Ressources/DellaRespira-Regular.ttf
-    Image/icon_cgeo.jpeg
+    Ressources/DellaRespira-Regular.ttf    
 )
 
 if(ANDROID)
