@@ -58,7 +58,7 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             font.family: localFont.name
             font.pointSize: 17
-            text: "Ouvrez whereYouGo pour\n continuer cette aventure...."
+            text: "Ouvrez Cgeo pour\n continuer cette aventure...."
             color: Palette.white()
         }
 
@@ -66,10 +66,10 @@ Item {
             id: buttonWherigo
             visible: fullCache.type === "Wherigo"    // cache wherigo
             anchors.horizontalCenter: parent.horizontalCenter
-            source: "../Image/" + "icon_whereYouGo.png"
+            source: "../Image/" + "icon_cgeo.jpeg"
             sourceWidth: 30
             sourceHeight: 30
-            onClicked: fullCache.launchApplication("https://wherigo.com/cartridge/download.aspx?CGUID=" + fullCache.cartridgeGuid)
+            onClicked: fullCache.launchApplication("https://coord.info/" + fullCache.geocode)
         }
 
         Item {
