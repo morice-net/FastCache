@@ -317,8 +317,10 @@ Item {
                 MouseArea {
                     anchors.fill: parent
                     onClicked: {
-                        ownerProfile.originalUrl = fullCache.ownerUrl
-                        ownerProfile.open()
+                        if(fullCache.type !== "labCache") {
+                            ownerProfile.originalUrl = fullCache.ownerUrl
+                            ownerProfile.open()
+                        }
                     }
                 }
             }
