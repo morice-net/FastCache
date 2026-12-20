@@ -20,8 +20,6 @@ qt_add_executable(appFastCache WIN32 MACOSX_BUNDLE
     constants.h
     downloador.cpp
     downloador.h
-    nmeaparsing.cpp
-    nmeaparsing.h
     parameter.cpp
     parameter.h
     requestor.cpp
