@@ -8,6 +8,7 @@
 #include <QJsonObject>
 #include <QJsonArray>
 #include <QList>
+#include <utility>
 
 AdventureLabCachesRetriever::AdventureLabCachesRetriever(Requestor *parent)
     : Requestor (parent)

@@ -2,6 +2,8 @@
 #include "smileygc.h"
 #include "constants.h"
 
+#include <utility>
+
 Travelbug::Travelbug(Requestor *parent)
     :  Requestor(parent)
     ,  m_name("")

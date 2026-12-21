@@ -1,6 +1,7 @@
 #include "getpocketsquerieslist.h"
 
 #include <QJsonArray>
+#include <utility>
 
 GetPocketsqueriesList::GetPocketsqueriesList(Requestor *parent)
     : Requestor (parent)
