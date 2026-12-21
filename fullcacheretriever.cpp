@@ -9,6 +9,7 @@
 #include <QJsonObject>
 #include <QJsonArray>
 #include <QList>
+#include <utility>
 
 FullCacheRetriever::FullCacheRetriever(Requestor *parent)
     : Requestor (parent)
@@ -161,7 +162,7 @@ void FullCacheRetriever::parseJson(const QJsonDocument &dataJsonDoc)
     listAttributs .clear();
     listAttributsBool.clear();
 
-    for(const QJsonValue & att : atts)
+    for (const QJsonValue &att : std::as_const(atts))
     {
         listAttributs.append(att["id"].toInt());
         listAttributsBool.append(att["isOn"].toBool());
@@ -187,8 +188,8 @@ void FullCacheRetriever::parseJson(const QJsonDocument &dataJsonDoc)
     // Extracting the CGUID if Wherigo cache
     m_fullCache->setCartridgeGuid("");
     if(m_fullCache->type() == "Wherigo") {  // wherigo cache
-        QRegularExpression regex("wherigo\.com/cartridge/details\\.aspx\\?CGUID=[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
-                                 , QRegularExpression::CaseInsensitiveOption);
+        static const QRegularExpression regex("wherigo\\.com/cartridge/details\\.aspx\\?CGUID=[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+                                              , QRegularExpression::CaseInsensitiveOption);
         QRegularExpressionMatch match = regex.match(m_fullCache->longDescription());
         if(match.hasMatch()) {
             QString matched = match.captured(0);
@@ -211,7 +212,7 @@ void FullCacheRetriever::parseJson(const QJsonDocument &dataJsonDoc)
     listImagesUrl.clear();
     listImagesIndex.clear();
 
-    for(const QJsonValue &image : images)
+    for (const QJsonValue &image : std::as_const(images))
     {
         listImagesName .append(smileys->replaceSmileyTextToImgSrc(image["description"].toString()));
         listImagesUrl.append(image["url"].toString());
@@ -239,12 +240,12 @@ void FullCacheRetriever::parseJson(const QJsonDocument &dataJsonDoc)
     listVisibleImages.clear();
 
     QJsonArray geocacheLogs = cacheJson["geocacheLogs"].toArray();
-    for (QJsonValue geocacheLog: std::as_const(geocacheLogs))
+    for (const QJsonValue &geocacheLog: std::as_const(geocacheLogs))
     {
         listLogs.append(smileys->replaceSmileyTextToImgSrc(geocacheLog["text"].toString()));
         listFindersDate.append(geocacheLog["loggedDate"].toString());
 
-        QJsonObject finder = geocacheLog.toObject()["owner"].toObject();
+        const QJsonObject finder = geocacheLog.toObject().value("owner").toObject();
         listFindersName.append(finder["username"].toString());
         listFindersCount.append(finder["findCount"].toInt());
         listFindersUrl.append(finder["url"].toString());

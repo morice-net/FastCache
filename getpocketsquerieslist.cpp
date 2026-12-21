@@ -48,7 +48,7 @@ void GetPocketsqueriesList::parseJson(const QJsonDocument &dataJsonDoc)
         return ;
     }
 
-    for (const QJsonValue & pocketJson : pocketsJson)
+    for (const QJsonValue &pocketJson : std::as_const(pocketsJson))
     {
         m_referenceCodes.append(pocketJson["referenceCode"].toString());
         m_names.append(pocketJson["name"].toString());

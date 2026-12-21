@@ -5,6 +5,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonArray>
+#include <utility>
 
 GetTravelbugUser::GetTravelbugUser(Requestor *parent)
     : Requestor (parent)
@@ -41,8 +42,7 @@ void GetTravelbugUser::parseJson(const QJsonDocument &dataJsonDoc)
     if (lengthTbs == 0) {
         return ;
     }
-
-    for( const QJsonValue & tbJson : tbsJson)
+    for (const QJsonValue &tbJson : std::as_const(tbsJson))
     {
         m_tbsCode.append(tbJson["referenceCode"].toString());
         m_tbsName.append(tbJson["name"].toString());

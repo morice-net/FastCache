@@ -147,14 +147,14 @@ void Travelbug::parseJson(const QJsonDocument &dataJsonDoc)
     QJsonArray tbLogs = tbJson["trackableLogs"].toArray();
     qDebug() << "tbLogs:" << tbLogs;
 
-    for (QJsonValue tbLog: std::as_const(tbLogs))
+    for (const QJsonValue &tbLog : std::as_const(tbLogs))
     {
         m_logsText.append(smileys->replaceSmileyTextToImgSrc(tbLog["text"].toString()));
         m_logsDate.append(tbLog["loggedDate"].toString());
         m_logsGeocacheCode.append(tbLog["geocacheCode"].toString());
         m_logsGeocacheName.append(tbLog["geocacheName"].toString());
 
-        QJsonObject finder = tbLog.toObject()["owner"].toObject();
+        const QJsonObject finder = tbLog.toObject().value("owner").toObject();
         m_logsOwnersName.append(finder["username"].toString());
         m_logsOwnersCount.append(finder["findCount"].toInt());
 

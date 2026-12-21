@@ -61,8 +61,7 @@ void SendEditUserLog::parseJson(const QJsonDocument &dataJsonDoc)
 {
     setParsingCompleted(false);
 
-    QJsonObject logJson;
-    QJsonObject finderJson;
+    QJsonObject logJson;   
     QJsonObject logTypeJson;
 
     logJson = dataJsonDoc.object();

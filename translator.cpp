@@ -51,10 +51,10 @@ void Translator::onTranslationFinished(QNetworkReply *reply) {
     if (reply->error() == QNetworkReply::NoError) {
         QByteArray response = reply->readAll();
         QJsonDocument jsonDoc = QJsonDocument::fromJson(response);
-        QJsonObject jsonObj = jsonDoc.object();        
-        QJsonArray translations = jsonObj["data"].toObject()["translations"].toArray();
+        QJsonObject jsonObj = jsonDoc.object();
+        const QJsonArray translations = jsonObj.value("data").toObject().value("translations").toArray();
         if (!translations.isEmpty()) {
-            QString translatedText = translations[0].toObject()["translatedText"].toString();            
+            const QString translatedText = translations.at(0).toObject().value("translatedText").toString();
             setTranslateText(translatedText);
         } else {
             setTranslateText("Aucune traduction trouvée");

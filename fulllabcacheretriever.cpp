@@ -8,6 +8,7 @@
 #include <QJsonObject>
 #include <QJsonArray>
 #include <QList>
+#include <utility>
 
 QString FullLabCacheRetriever::m_tokenTemp = "";
 
@@ -152,7 +153,7 @@ void FullLabCacheRetriever::parseJson(const QJsonDocument &dataJsonDoc){
         // Extracts the list of coordinates for the Lab Cache stages
         QList<QPair<double, double>> coordinatesList;
         QJsonArray stagesArray = m_dataJson["GeocacheSummaries"].toArray();
-        for (const QJsonValue &stage : stagesArray) {
+        for (const QJsonValue &stage : std::as_const(stagesArray))  {
             QJsonObject stageObj = stage.toObject();
             if (stageObj.contains("Location") && stageObj["Location"].isObject()) {
                 QJsonObject locationObj = stageObj["Location"].toObject();

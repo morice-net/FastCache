@@ -1,5 +1,7 @@
 #include "smileygc.h"
 
+#include <utility>
+
 SmileyGc::SmileyGc(QObject *parent)
     : QObject(parent)
 {
@@ -29,7 +31,7 @@ QString SmileyGc::replaceSmileyTextToImgSrc(const QString &text) const
 {
     QString newString = text;
     QList<QString> mapKeys = m_mapSmileyGc.keys();
-    for(const QString &e : mapKeys) {
+    for (const QString &e : std::as_const(mapKeys))  {
         newString.replace("[" + e + "]" , R"(<img src=)" + m_mapSmileyGc.value(e) + R"( width="25")" +  R"(/>)" );
     }
     return newString;

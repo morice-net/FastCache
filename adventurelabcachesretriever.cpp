@@ -74,13 +74,13 @@ void AdventureLabCachesRetriever::parseJson(const QJsonDocument &dataJsonDoc)
         return ;
     }
 
-    for(const QJsonValue &v : adventureLabCaches)
+    for (const QJsonValue &v : std::as_const(adventureLabCaches))
     {
         Cache *cache ;
         cache = new Cache();
 
         cache->setType("labCache");
-        cache->setSize("Virtuelle");        
+        cache->setSize("Virtuelle");
         cache->setGeocode(v["id"].toString());
         cache->setOwn(v["isOwned"].toBool());
         cache->setName(v["title"].toString());
