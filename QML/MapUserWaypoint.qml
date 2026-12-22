@@ -6,7 +6,7 @@ import QtPositioning
 
 MapQuickItem {
 
-    property int index: 0
+    required property int index
 
     coordinate: QtPositioning.coordinate(fullCache.userWptsLat[index], fullCache.userWptsLon[index])
     anchorPoint.x: image.width/2

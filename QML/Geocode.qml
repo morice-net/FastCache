@@ -208,7 +208,7 @@ FastPopup {
             width: parent.width
             height: geocode.height
             model: listModel
-            delegate: delegate
+            delegate: geocodeDelegate
         }
 
         ListModel {
@@ -216,7 +216,7 @@ FastPopup {
         }
 
         Component {
-            id: delegate
+            id: geocodeDelegate
 
             Rectangle {
                 id: item

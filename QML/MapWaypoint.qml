@@ -8,7 +8,7 @@ import "JavaScript/Palette.js" as Palette
 
 MapQuickItem {
 
-    property int index: 0
+    required property int index
 
     coordinate: QtPositioning.coordinate(fullCache.wptsLat[index], fullCache.wptsLon[index])
     anchorPoint.x: image.width/2

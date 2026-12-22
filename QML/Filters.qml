@@ -63,7 +63,7 @@ Item {
             onWidthChanged: x = (filters.width - width) / 2
             Component.onCompleted: textSizeButton()
         }
-
+        // qmllint disable Quick.layout-positioning
         FastPopup {
             id: popupSize
 
@@ -98,6 +98,7 @@ Item {
                 }
             }
         }
+        // qmllint enable Quick.layout-positioning
 
         // caches difficulty
         SelectableFilter {

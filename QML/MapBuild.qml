@@ -16,8 +16,6 @@ Map {
     property MapCircle circleWaypoint
     property MapCircle circleRadius
     property MapFullCacheItem singleCache
-    property var waypointCacheItems: []  // list of waypoints of cache
-    property var userWaypointCacheItems: []  // list of user waypoints of cache
 
     // memorizes the center and the zoom of the map
     property real latCenterMap
@@ -25,6 +23,21 @@ Map {
     property real zoomMap
 
     property geoCoordinate startCentroid  // pinchHandler
+
+    Component {
+        id: fastMapItemComponent
+        FastMapItem {}
+    }
+
+    Component {
+        id: mapFullCacheItemComponent
+        MapFullCacheItem {}
+    }
+
+    Component {
+        id: mapCircleComponent
+        MapCircle {}
+    }
 
     activeMapType: supportedMapTypes.length > 0 ? supportedMapTypes[supportedMap()] : activeMapType
     anchors.fill: parent
@@ -73,13 +86,13 @@ Map {
     }
 
     onZoomLevelChanged: {
-        scale.updateScale(map.toCoordinate(Qt.point(scale.x,scale.y)), map.toCoordinate(Qt.point(scale.x + scale.imageSourceWidth,scale.y)))
+        mapScale.updateScale(map.toCoordinate(Qt.point(mapScale.x,mapScale.y)), map.toCoordinate(Qt.point(mapScale.x + mapScale.imageSourceWidth,mapScale.y)))
         if(cachesSingleList.caches.length !== 0)
             fastMap.cachesOnMap = fastMap.countCachesOnMap() // count caches on map
         Functions.reloadCachesBBox()
     }
 
-    onMapReadyChanged: scale.updateScale(map.toCoordinate(Qt.point(scale.x,scale.y)), map.toCoordinate(Qt.point(scale.x + scale.imageSourceWidth,scale.y)))
+    onMapReadyChanged: mapScale.updateScale(map.toCoordinate(Qt.point(mapScale.x,mapScale.y)), map.toCoordinate(Qt.point(mapScale.x + mapScale.imageSourceWidth,mapScale.y)))
     minimumZoomLevel: 6.
     maximumZoomLevel: 19.
     onCenterChanged: {
@@ -106,7 +119,7 @@ Map {
     }
 
     FastScale {
-        id: scale
+        id: mapScale
     }
 
     MouseArea {
@@ -120,6 +133,22 @@ Map {
 
     PositionMarker {
         id: positionMarker
+    }
+
+    MapItemView {
+        id: waypointsView
+        model: fastMap.compassMapButton ? fullCache.wptsLat.length : 0
+        delegate: MapWaypoint {
+            z: 1
+        }
+    }
+
+    MapItemView {
+        id: userWaypointsView
+        model: fastMap.compassMapButton ? fullCache.userWptsCode.length : 0
+        delegate: MapUserWaypoint {
+            z: 1
+        }
     }
 
     MapControls {
@@ -163,12 +192,6 @@ Map {
             // restores the center and the zoom of the map
             center = QtPositioning.coordinate(latCenterMap , lonCenterMap)
             fastMap.currentZoomlevel = zoomMap
-
-            // delete waypoints cache on map
-            deleteWaypointsCacheOnMap()
-
-            // delete user waypoints cache on map
-            deleteUserWaypointsCacheOnMap()
 
             // delete circle around  waypoint or cache on map
             deleteCircleWaypoint()
@@ -268,11 +291,11 @@ Map {
     function updateCachesOnMap(caches) {
         while(fastMap.currentCacheIndex < caches.length) {
             if (caches[fastMap.currentCacheIndex].lat !== "" && caches[fastMap.currentCacheIndex].lon !== "") {
-                let itemMap = Qt.createQmlObject('FastMapItem {}', map)
-                itemMap.index = fastMap.currentCacheIndex
-                cacheItems.push(itemMap)
-                itemMap.z = 1
-                addMapItem(itemMap)
+                let itemMap = fastMapItemComponent.createObject(map, { index: fastMap.currentCacheIndex, z: 1 }) as FastMapItem
+                if (itemMap) {
+                    cacheItems.push(itemMap)
+                    addMapItem(itemMap)
+                }
 
                 // add circle or not on the map
                 if(settings.circlesCaches)
@@ -283,47 +306,17 @@ Map {
         fastMap.cachesOnMap = fastMap.countCachesOnMap()  // count caches on map
     }
 
+
     // cache on map
     function addCacheOnMap() {
-        singleCache = Qt.createQmlObject('import QtLocation ; MapFullCacheItem {}', map)
-        singleCache.z = 1
-        addMapItem(singleCache)
+        singleCache = mapFullCacheItemComponent.createObject(map, { z: 1 }) as MapFullCacheItem
+        if (singleCache) {
+            addMapItem(singleCache)
+        }
     }
 
     function deleteCacheOnMap() {
         removeMapItem(singleCache)
-    }
-
-    // waypoints cache on map
-    function addWaypointsCacheOnMap() {
-        for (let i = 0; i < fullCache.wptsComment.length; i++) {
-            let waypoint = Qt.createQmlObject('import QtLocation ; MapWaypoint {}', map)
-            waypoint.index = i
-            waypoint.z = 1
-            waypointCacheItems.push(waypoint)
-            addMapItem(waypoint)
-        }
-    }
-
-    function deleteWaypointsCacheOnMap() {
-        waypointCacheItems.forEach((item) => item.destroy())
-        waypointCacheItems = []
-    }
-
-    // user waypoints cache on map
-    function addUserWaypointsCacheOnMap() {
-        for (let i = 0; i < fullCache.userWptsCode.length; i++) {
-            let userWaypoint = Qt.createQmlObject('import QtLocation ; MapUserWaypoint {}', map)
-            userWaypoint.index = i
-            userWaypoint.z = 1
-            userWaypointCacheItems.push(userWaypoint)
-            addMapItem(userWaypoint)
-        }
-    }
-
-    function deleteUserWaypointsCacheOnMap() {
-        userWaypointCacheItems.forEach((item) => item.destroy())
-        userWaypointCacheItems = []
     }
 
     // Makes a single cache visible on the map if flag is true, makes all caches visible if not.
@@ -345,25 +338,31 @@ Map {
 
     // create a circle on map around a cache with radius 161m
     function createCircle(lat, lon) {
-        circle = Qt.createQmlObject('import QtLocation ; MapCircle {}', map)
-        circle.center = QtPositioning.coordinate(lat, lon)
-        circle.radius = 161.0
-        circle.color = 'red'
-        circle.opacity = 0.3
-        circle.z = 0
-        fastMap.circleCacheItems.push(circle)
-        addMapItem(circle)
+        circle = mapCircleComponent.createObject(map, {
+                                                     center: QtPositioning.coordinate(lat, lon),
+                                                     radius: 161.0,
+                                                     color: 'red',
+                                                     opacity: 0.3,
+                                                     z: 0
+                                                 }) as MapCircle
+        if (circle) {
+            fastMap.circleCacheItems.push(circle)
+            addMapItem(circle)
+        }
     }
 
     // create circle on map with variable radius
     function createCircleRadius(radius) {
-        circleRadius = Qt.createQmlObject('import QtLocation ; MapCircle {}', map)
-        circleRadius.center = mapItem.center
-        circleRadius.radius = radius * 1000
-        circleRadius.color = 'green'
-        circleRadius.opacity = 0.2
-        circleRadius.z = 0
-        addMapItem(circleRadius)
+        circleRadius = mapCircleComponent.createObject(map, {
+                                                           center: mapItem.center,
+                                                           radius: radius * 1000,
+                                                           color: 'green',
+                                                           opacity: 0.2,
+                                                           z: 0
+                                                       }) as MapCircle
+        if (circleRadius) {
+            addMapItem(circleRadius)
+        }
     }
 
     function deleteCircleRadius() {
@@ -372,16 +371,19 @@ Map {
 
     // create a circle on map around a waypoint
     function createCircleWaypoint(lat, lon) {
-        circleWaypoint = Qt.createQmlObject('import QtLocation ; MapCircle {}', map)
-        circleWaypoint.center = QtPositioning.coordinate(lat, lon)
-        circleWaypoint.radius = 6.0
-        circleWaypoint.color = Palette.turquoise()
-        circleWaypoint.border.color = Palette.black()
-        circleWaypoint.border.width = 4
-        circleWaypoint.opacity = 0.6
-        circleWaypoint.z = 0
-        fastMap.circleCacheItems.push(circleWaypoint)
-        addMapItem(circleWaypoint)
+        circleWaypoint = mapCircleComponent.createObject(map, {
+                                                             center: QtPositioning.coordinate(lat, lon),
+                                                             radius: 6.0,
+                                                             color: Palette.turquoise(),
+                                                             "border.color": Palette.black(),
+                                                             "border.width": 4,
+                                                             opacity: 0.6,
+                                                             z: 0
+                                                         }) as MapCircle
+        if (circleWaypoint) {
+            fastMap.circleCacheItems.push(circleWaypoint)
+            addMapItem(circleWaypoint)
+        }
     }
 
     function deleteCircleWaypoint() {

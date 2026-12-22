@@ -28,11 +28,11 @@ Rectangle {
             Row {
                 id: view
                 property int rows: repeater.model.length
-                property int singleWidth: ((rect.width - scale.width) / rows) - rect.myMargin
+                property int singleWidth: ((rect.width - scaleRect.width) / rows) - rect.myMargin
                 spacing: rect.myMargin
 
                 Rectangle {
-                    id: scale
+                    id: scaleRect
                     width: strengthLabel.width + 10
                     height: rect.height
                     color: "#32cd32"

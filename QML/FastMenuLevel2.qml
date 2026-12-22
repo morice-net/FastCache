@@ -137,12 +137,6 @@ Item {
                                 if(!fastCache.geocodeInCachesList)
                                     fastMap.mapItem.addCacheOnMap() // add full cache on map, not in list
 
-                                // Add waypoints cache on map
-                                fastMap.mapItem.addWaypointsCacheOnMap()
-
-                                // Add user waypoints cache on map
-                                fastMap.mapItem.addUserWaypointsCacheOnMap()
-
                                 // Add circle around cache or waypoint
                                 fastMap.mapItem.createCircleWaypoint(fastCache.goalLat , fastCache.goalLon)
 
