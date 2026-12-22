@@ -39,7 +39,7 @@ CheckBox {
         text: control.text
         color: Palette.greenSea()
         font.family: control.font.family
-        font.pointSize: control.font.pointSize
+        font.pointSize: control.font.pointSize > 0 ? control.font.pointSize : 12
         verticalAlignment: Text.AlignVCenter
         leftPadding: control.indicator.width + control.spacing
     }

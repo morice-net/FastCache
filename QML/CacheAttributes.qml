@@ -123,6 +123,9 @@ Item {
     }
 
     function fontText(index) {
+        if (!cacheAttribute || !cacheAttribute.numberAttributesByGroup) {
+            return 14;
+        }
         var  count  = 0
         for (var i = 0; i < cacheAttribute.numberAttributesByGroup.length; i++) {
             if(index === count) {

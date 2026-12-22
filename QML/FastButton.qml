@@ -10,7 +10,7 @@ Button {
     contentItem: Text {
         text: button.text
         font.family: localFont.name
-        font.pointSize: button.font.pointSize
+        font.pointSize: button.font.pointSize > 0 ? button.font.pointSize : 12
         color: Palette.greenSea()
         opacity: button.opacity
         horizontalAlignment: Text.AlignHCenter

@@ -97,7 +97,7 @@ Rectangle {
         anchors.top: parent.top
         anchors.left: selectedCacheIconField.right
         font.family: localFont.name
-        font.pointSize: parent.height * 0.15
+        font.pointSize: Math.max(1, parent.height * 0.15)
         color: Palette.black()
         elide: Text.ElideRight
         clip: true
@@ -111,7 +111,7 @@ Rectangle {
         anchors.top: selectedCacheNameField.bottom
         anchors.left: selectedCacheIconField.right
         font.family: localFont.name
-        font.pointSize: parent.height * 0.14
+        font.pointSize: Math.max(1, parent.height * 0.14)
         color: Palette.black()
         elide: Text.ElideRight
         clip: true
@@ -124,7 +124,7 @@ Rectangle {
         anchors.top: selectedCacheNameField.bottom
         x: selectedCacheItem.width * 0.5
         font.family: localFont.name
-        font.pointSize: parent.height * 0.14
+        font.pointSize: Math.max(1, parent.height * 0.14)
         color: Palette.black()
         clip: true
     }
@@ -137,7 +137,7 @@ Rectangle {
         anchors.left: parent.left
         ratingName: "Difficulté"
         ratingValue: selectedCache !== null ? selectedCache.difficulty : 0
-        ratingTextPointSize: selectedCacheItem.height * 0.15
+        ratingTextPointSize: Math.max(1, selectedCacheItem.height * 0.15)
     }
 
     RaterField {
@@ -148,7 +148,7 @@ Rectangle {
         anchors.right: parent.right
         ratingName: "Terrain"
         ratingValue: selectedCache !== null ? selectedCache.terrain : 0
-        ratingTextPointSize: selectedCacheItem.height * 0.15
+        ratingTextPointSize: Math.max(1, selectedCacheItem.height * 0.15)
     }
 
     MouseArea {
@@ -210,7 +210,7 @@ Rectangle {
             anchors.top: parent.top
             anchors.right: parent.right
             font.family: localFont.name
-            font.pointSize: selectedCacheItem.height * 0.16
+            font.pointSize: Math.max(1, selectedCacheItem.height * 0.16)
             color: Palette.black()
             clip: true
             text: selectedCache !== null ? Helper.formatDistance(Math.round(locationSource.distanceTo(QtPositioning.coordinate(selectedCache.lat,

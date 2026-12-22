@@ -65,7 +65,7 @@ Rectangle {
         locale: monthGrid.locale
         delegate: Text {
             text: shortName
-            font.pointSize: monthGrid.font.pointSize
+            font.pointSize: monthGrid.font.pointSize > 0 ? monthGrid.font.pointSize : 12
             color: Palette.white()
             horizontalAlignment: Text.AlignHCenter
 
@@ -92,7 +92,7 @@ Rectangle {
                 verticalAlignment: Text.AlignVCenter
                 opacity: model.month === monthGrid.month ? 1 : 0.5
                 text: monthGrid.locale.toString(model.date, "d")
-                font.pointSize: monthGrid.font.pointSize
+                font.pointSize: monthGrid.font.pointSize > 0 ? monthGrid.font.pointSize : 12
 
                 required property var model
             }

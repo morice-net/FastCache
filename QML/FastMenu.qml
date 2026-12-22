@@ -72,11 +72,16 @@ Item {
                         text: userInfo.name
                         font.family: localFont.name
                         verticalAlignment: Text.AlignVCenter
-                        font.pointSize: height
+                        font.pointSize: Math.max(1, height)
                         color: Palette.greenSea()
                         onTextChanged: (text) => {
                                            if (text === "") return
-                                           while (width > (userInfoMenu.width - userInfoIcon.width - 20)) font.pointSize--
+                                           var maxWidth = userInfoMenu.width - userInfoIcon.width - 20
+                                           if (maxWidth <= 0) return
+                                           font.pointSize = 14
+                                           while (width > maxWidth && font.pointSize > 8) {
+                                               font.pointSize--
+                                           }
                                        }
                     }
 
@@ -85,11 +90,16 @@ Item {
                         text: findCount + " caches trouvées"
                         font.family: localFont.name
                         verticalAlignment: Text.AlignBottom
-                        font.pointSize: height
+                        font.pointSize: Math.max(1, height)
                         color: Palette.greenSea()
                         onTextChanged: (text) => {
-                                           if (text === "0 caches trouvées") return
-                                           while (width > (userInfoMenu.width - userInfoIcon.width - 20)) font.pointSize--
+                                           if (text === "0 caches trouvées" || text === "") return
+                                           var maxWidth = userInfoMenu.width - userInfoIcon.width - 20
+                                           if (maxWidth <= 0) return
+                                           font.pointSize = 14
+                                           while (width > maxWidth && font.pointSize > 8) {
+                                               font.pointSize--
+                                           }
                                        }
                     }
 
@@ -98,11 +108,16 @@ Item {
                         text: "Membre : " + userInfo.premium
                         font.family: localFont.name
                         verticalAlignment: Text.AlignVCenter
-                        font.pointSize: height
+                        font.pointSize: Math.max(1, height)
                         color: Palette.greenSea()
                         onTextChanged: (text) => {
-                                           if (text === "Membre : ") return
-                                           while (width > (userInfoMenu.width - userInfoIcon.width - 20)) font.pointSize--
+                                           if (text === "Membre : " || text === "") return
+                                           var maxWidth = userInfoMenu.width - userInfoIcon.width - 20
+                                           if (maxWidth <= 0) return
+                                           font.pointSize = 14
+                                           while (width > maxWidth && font.pointSize > 8) {
+                                               font.pointSize--
+                                           }
                                        }
                     }
                 }
