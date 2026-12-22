@@ -26,7 +26,7 @@ Map {
 
     property geoCoordinate startCentroid  // pinchHandler
 
-    activeMapType: supportedMapTypes[supportedMap()]
+    activeMapType: supportedMapTypes.length > 0 ? supportedMapTypes[supportedMap()] : activeMapType
     anchors.fill: parent
     zoomLevel: currentZoomlevel
 

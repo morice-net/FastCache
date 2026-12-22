@@ -92,8 +92,7 @@ Rectangle {
     }
 
     Component.onCompleted: {
-        mapItem = Qt.createQmlObject('MapBuild {id:map; plugin: checkedPluginMap()}', fastMap)
-        map = mapItem
+        createMap()
     }
 
     function checkedPluginMap() {
@@ -106,13 +105,24 @@ Rectangle {
     }
 
     function deleteMap() {
-        clearMap()
-        map.destroy()
+        if (map) {
+            clearMap()
+            map.destroy()
+            map = null
+            mapItem = null
+        }
     }
 
     function createMap() {
-        mapItem = Qt.createQmlObject('MapBuild {id:map; plugin: checkedPluginMap()}', fastMap)
-        map = mapItem
+        component = Qt.createComponent("MapBuild.qml")
+        if (component.status === Component.Ready) {
+            mapItem = component.createObject(fastMap, {
+                                                 "plugin": checkedPluginMap()
+                                             })
+            map = mapItem
+        } else if (component.status === Component.Error) {
+            console.error("Erreur lors du chargement de MapBuild.qml :", component.errorString())
+        }
     }
 
     function clearMap() {
