@@ -285,7 +285,7 @@ Map {
 
     // cache on map
     function addCacheOnMap() {
-        singleCache = Qt.createQmlObject('import QtLocation 5.3; MapFullCacheItem {}', map)
+        singleCache = Qt.createQmlObject('import QtLocation ; MapFullCacheItem {}', map)
         singleCache.z = 1
         addMapItem(singleCache)
     }
@@ -297,7 +297,7 @@ Map {
     // waypoints cache on map
     function addWaypointsCacheOnMap() {
         for (var i = 0; i < fullCache.wptsComment.length; i++) {
-            var waypoint = Qt.createQmlObject('import QtLocation 5.3; MapWaypoint {}', map)
+            var waypoint = Qt.createQmlObject('import QtLocation ; MapWaypoint {}', map)
             waypoint.index = i
             waypoint.z = 1
             waypointCacheItems.push(waypoint)
@@ -313,7 +313,7 @@ Map {
     // user waypoints cache on map
     function addUserWaypointsCacheOnMap() {
         for (var i = 0; i < fullCache.userWptsCode.length; i++) {
-            var userWaypoint = Qt.createQmlObject('import QtLocation 5.3; MapUserWaypoint {}', map)
+            var userWaypoint = Qt.createQmlObject('import QtLocation ; MapUserWaypoint {}', map)
             userWaypoint.index = i
             userWaypoint.z = 1
             userWaypointCacheItems.push(userWaypoint)
@@ -345,7 +345,7 @@ Map {
 
     // create a circle on map around a cache with radius 161m
     function createCircle(lat, lon) {
-        circle = Qt.createQmlObject('import QtLocation 5.3; MapCircle {}', map)
+        circle = Qt.createQmlObject('import QtLocation ; MapCircle {}', map)
         circle.center = QtPositioning.coordinate(lat, lon)
         circle.radius = 161.0
         circle.color = 'red'
@@ -357,7 +357,7 @@ Map {
 
     // create circle on map with variable radius
     function createCircleRadius(radius) {
-        circleRadius = Qt.createQmlObject('import QtLocation 5.3; MapCircle {}', map)
+        circleRadius = Qt.createQmlObject('import QtLocation ; MapCircle {}', map)
         circleRadius.center = mapItem.center
         circleRadius.radius = radius * 1000
         circleRadius.color = 'green'
@@ -372,7 +372,7 @@ Map {
 
     // create a circle on map around a waypoint
     function createCircleWaypoint(lat, lon) {
-        circleWaypoint = Qt.createQmlObject('import QtLocation 5.3; MapCircle {}', map)
+        circleWaypoint = Qt.createQmlObject('import QtLocation ; MapCircle {}', map)
         circleWaypoint.center = QtPositioning.coordinate(lat, lon)
         circleWaypoint.radius = 6.0
         circleWaypoint.color = Palette.turquoise()
@@ -390,17 +390,18 @@ Map {
 
     function supportedMap() {
         //osm
-        if(settings.namePlugin === settings.listPlugins[0])
-            return 6
+        if (settings.namePlugin === settings.listPlugins[0])
+            return Math.min(6, supportedMapTypes.length - 1)
         // googlemaps road map
-        if(settings.namePlugin === settings.listPlugins[1] && settings.sat === false)
+        if (settings.namePlugin === settings.listPlugins[1] && settings.sat === false)
             return 0
         // googlemaps sat
-        if(settings.namePlugin === settings.listPlugins[1] && settings.sat === true)
-            return 3
+        if (settings.namePlugin === settings.listPlugins[1] && settings.sat === true)
+            return Math.min(3, supportedMapTypes.length - 1)
         // cyclOsm
-        if(settings.namePlugin === settings.listPlugins[2])
-            return 6
+        if (settings.namePlugin === settings.listPlugins[2])
+            return Math.min(6, supportedMapTypes.length - 1)
+        return 0
     }
 
     function listModeText(count) {
