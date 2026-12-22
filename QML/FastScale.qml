@@ -52,7 +52,7 @@ Item {
         if (dist === 0) {
             // not visible
         } else {
-            for (var i = 0; i < scaleLengths.length-1; i++) {
+            for (let i = 0; i < scaleLengths.length-1; i++) {
                 if (dist < (scaleLengths[i] + scaleLengths[i+1]) / 2 ) {
                     f = scaleLengths[i] / dist;
                     dist = scaleLengths[i];

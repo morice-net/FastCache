@@ -306,7 +306,7 @@ FastPopup {
             geocode.close()
         } else {
             listModel.clear()
-            for (var i=0; i<count; i++){
+            for (let i=0; i<count; i++){
                 listModel.append({"lat":"Latitude: " , "valLat": Math.round(geocodeModel.get(i).coordinate.latitude * 10000) / 10000,
                                      "lon":"Longitude: " , "valLon": Math.round(geocodeModel.get(i).coordinate.longitude * 10000) / 10000,
                                      "city":"Ville: " ,"valCity":geocodeModel.get(i).address.city,

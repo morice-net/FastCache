@@ -44,7 +44,7 @@ Rectangle {
     function updateModel() {
         let intermediateModel = []
         intermediateModel.length = satelliteSource.satellitesInView.length
-        for (var i = 0; i < satelliteSource.satellitesInView.length; ++i) {
+        for (let i = 0; i < satelliteSource.satellitesInView.length; ++i) {
             let sat = satelliteSource.satellitesInView[i]
             intermediateModel[i] = {
                 "id": sat.satelliteIdentifier,
@@ -78,7 +78,7 @@ Rectangle {
         onSatellitesInViewChanged: page.updateModel()
         onSatellitesInUseChanged: {
             page.inUseIds.clear()
-            for (var i = 0; i < satellitesInUse.length; ++i)
+            for (let i = 0; i < satellitesInUse.length; ++i)
                 page.inUseIds.add(satellitesInUse[i].satelliteIdentifier)
             page.updateModel()
         }

@@ -205,7 +205,7 @@ Rectangle {
 
     function imagesTrue() {
         var visible =[];
-        for (var i = 0; i < fullCache.imagesName.length; i++) {
+        for (let i = 0; i < fullCache.imagesName.length; i++) {
             visible.push(true) ;
         }
         fullCache.setListVisibleImages(visible);
@@ -246,14 +246,14 @@ Rectangle {
         console.log("ROTATION:  " + listImagesRotation)
         if(code === "" || listImagesUrl.length === 0)
             return
-        for (var i = 0; i <listImagesUrl.length; i++) {
+        for (let i = 0; i <listImagesUrl.length; i++) {
             sendImagesLog.sendRequest(connector.tokenKey, code , listImagesDescription[i], listImagesUrl[i], listImagesRotation[i])
         }
     }
 
     function createListImagesLog() {
         var list = []
-        for (var i = 0; i < listImagesDescription.length; i++) {
+        for (let i = 0; i < listImagesDescription.length; i++) {
             list.push(listImagesUrl[i] + "," + listImagesRotation[i] + "," + listImagesDescription[i])
         }
         return list
@@ -266,7 +266,7 @@ Rectangle {
         var listUrl = []
         var listRotation = []
         var listDescription = []
-        for (var i = 0; i < listImages.length; i++) {
+        for (let i = 0; i < listImages.length; i++) {
             url = listImages[i].split(',')[0]
             rotation = listImages[i].split(',')[1]
             description = listImages[i].substring(url.length + rotation.length + 2)

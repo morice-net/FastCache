@@ -140,7 +140,7 @@ Rectangle {
 
     function listGeocodesOnMap() {
         var listGeocodes = []
-        for (var i = 0; i < cacheItems.length; i++) {
+        for (let i = 0; i < cacheItems.length; i++) {
             //is cache GC and is in viewport
             if(cacheItems[i].geocode.substring(0,2) === "GC" && (map.fromCoordinate(cacheItems[i].coordinate, true).x.toString() !== "NaN"))
                 listGeocodes.push(cacheItems[i].geocode)
@@ -150,7 +150,7 @@ Rectangle {
 
     function listIdsLabCachesOnMap() {
         var listIds = []
-        for (var i = 0; i < cacheItems.length; i++) {
+        for (let i = 0; i < cacheItems.length; i++) {
             //is lab cache and is in viewport
             if(cacheItems[i].geocode.substring(0,2) !== "GC" && (map.fromCoordinate(cacheItems[i].coordinate, true).x.toString() !== "NaN"))
                 listIds.push(cacheItems[i].geocode)
@@ -160,7 +160,7 @@ Rectangle {
 
     function listLatitudeLabCachesOnMap() {
         var listLatitude = []
-        for (var i = 0; i < cacheItems.length; i++) {
+        for (let i = 0; i < cacheItems.length; i++) {
             //is lab cache and is in viewport
             if(cacheItems[i].geocode.substring(0,2) !== "GC" && (map.fromCoordinate(cacheItems[i].coordinate, true).x.toString() !== "NaN"))
                 listLatitude.push(cacheItems[i].coordinate.latitude)
@@ -170,7 +170,7 @@ Rectangle {
 
     function listLongitudeLabCachesOnMap() {
         var listLongitude = []
-        for (var i = 0; i < cacheItems.length; i++) {
+        for (let i = 0; i < cacheItems.length; i++) {
             //is lab cache and is in viewport
             if(cacheItems[i].geocode.substring(0,2) !== "GC" && (map.fromCoordinate(cacheItems[i].coordinate, true).x.toString() !== "NaN"))
                 listLongitude.push(cacheItems[i].coordinate.longitude)
@@ -180,7 +180,7 @@ Rectangle {
 
     function listAllCodesOnMap() {
         var list = []
-        for (var i = 0; i < cacheItems.length; i++) {
+        for (let i = 0; i < cacheItems.length; i++) {
             // is in viewport
             if((map.fromCoordinate(cacheItems[i].coordinate, true).x.toString() !== "NaN"))
                 list.push(cacheItems[i].geocode)
@@ -190,7 +190,7 @@ Rectangle {
 
     function countCachesOnMap() {
         var count  = 0
-        for (var i = 0; i < cacheItems.length; i++) {
+        for (let i = 0; i < cacheItems.length; i++) {
             //    is in viewport
             if(map.fromCoordinate(cacheItems[i].coordinate, true).x.toString() !== "NaN")
                 count = count + 1
@@ -199,7 +199,7 @@ Rectangle {
     }
 
     function isGeocodeInCachesList(geocode) {
-        for (var i = 0; i < cachesSingleList.caches.length; i++) {
+        for (let i = 0; i < cachesSingleList.caches.length; i++) {
             if(cachesSingleList.caches[i].geocode === geocode)
                 return true
         }
@@ -208,9 +208,9 @@ Rectangle {
 
     function markedCachesRegistered() {
         if(main.listState !== "recorded") {
-            var listGeocodes = listGeocodesOnMap()
-            var listIds = listIdsLabCachesOnMap()
-            for (var i = 0; i < cachesSingleList.caches.length; i++) {
+            let listGeocodes = listGeocodesOnMap()
+            let listIds = listIdsLabCachesOnMap()
+            for (let i = 0; i < cachesSingleList.caches.length; i++) {
                 if(listGeocodes.indexOf(cachesSingleList.caches[i].geocode) !== -1 || listIds.indexOf(cachesSingleList.caches[i].geocode) !== -1 ){
                     cachesSingleList.caches[i].registered = true
                 }

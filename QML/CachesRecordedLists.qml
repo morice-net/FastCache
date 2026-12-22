@@ -445,7 +445,7 @@ FastPopup {
                     console.log("list of all codes(list):   " + list)
                 }
                 if(list.length > 0 && listChecked.indexOf(true) !== -1){
-                    for (var i = 0; i < list.length; i++){
+                    for (let i = 0; i < list.length; i++){
                         sqliteStorage.deleteCacheInList("cacheslists", sqliteStorage.listsIds[main.tabBarRecordedCachesIndex] , list[i] )
                     }
                     sqliteStorage.updateFullCachesTable("cacheslists" ,"fullcache");
@@ -513,7 +513,7 @@ FastPopup {
 
     function listCheckedBoolAtFalse() {
         var list = []
-        for (var i = 0; i < sqliteStorage.countLists; i++) {
+        for (let i = 0; i < sqliteStorage.countLists; i++) {
             list.push(false)
         }
         return list

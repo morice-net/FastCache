@@ -31,9 +31,9 @@ Item {
             if(Application.state === Qt.ApplicationActive && adventureLabLaunched === true ) { // we return to the main application
                 adventureLabLaunched = false
                 if(fullCache.type === "labCache" && main.listState === "recorded") { //lab cache recorded
-                    var listGeocode = []
-                    var listLatitude = []
-                    var listLongitude = []
+                    let listGeocode = []
+                    let listLatitude = []
+                    let listLongitude = []
                     listGeocode.push(fullCache.geocode)
                     listLatitude.push(fullCache.lat)
                     listLongitude.push(fullCache.lon)

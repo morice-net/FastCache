@@ -156,7 +156,7 @@ Rectangle {
         anchors.fill: parent
         onClicked: {
             if(fastList.state === "selectedInList" && viewState === "list") {
-                var newSelectedList = selectedInList.slice()
+                let newSelectedList = selectedInList.slice()
                 newSelectedList[index] = !newSelectedList[index]
                 selectedInList = newSelectedList
             } else {

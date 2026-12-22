@@ -112,7 +112,7 @@ Item {
 
     function colorText(index) {
         var  count  = 0
-        for (var i = 0; i < cacheAttribute.numberAttributesByGroup.length; i++) {
+        for (let i = 0; i < cacheAttribute.numberAttributesByGroup.length; i++) {
             if(index === count) {
                 return Palette.silver()
             } else {
@@ -127,7 +127,7 @@ Item {
             return 14;
         }
         var  count  = 0
-        for (var i = 0; i < cacheAttribute.numberAttributesByGroup.length; i++) {
+        for (let i = 0; i < cacheAttribute.numberAttributesByGroup.length; i++) {
             if(index === count) {
                 return 19
             } else {

@@ -211,7 +211,7 @@ Item  {
 
     function initListLogs() {
         var list = []
-        for (var i = 0; i < getUserGeocacheLogs.logs.length; i++) {
+        for (let i = 0; i < getUserGeocacheLogs.logs.length; i++) {
             list.push(getUserGeocacheLogs.logs[i])
         }
         return list

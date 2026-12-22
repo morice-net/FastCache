@@ -46,7 +46,7 @@ TabBar {
     function modelList() {
         var list = sqliteStorage.readAllStringsFromTable("lists")
         var createList = []
-        for (var i = 0; i < sqliteStorage.countLists; i++) {
+        for (let i = 0; i < sqliteStorage.countLists; i++) {
             createList.push(list[i])
         }
         return createList

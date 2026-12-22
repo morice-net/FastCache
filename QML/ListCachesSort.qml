@@ -27,8 +27,8 @@ DelegateModel {
         var lower = 0
         var upper = items.count
         while (lower < upper) {
-            var middle = Math.floor(lower + (upper - lower) / 2)
-            var result = lessThan(item.model, items.get(middle).model);
+            let middle = Math.floor(lower + (upper - lower) / 2)
+            let result = lessThan(item.model, items.get(middle).model);
             if (result) {
                 upper = middle
             } else {
@@ -40,8 +40,8 @@ DelegateModel {
 
     function sort(lessThan) {
         while (unsortedItems.count > 0) {
-            var item = unsortedItems.get(0)
-            var index = insertPosition(lessThan, item)
+            let item = unsortedItems.get(0)
+            let index = insertPosition(lessThan, item)
             item.groups = "items"
             items.move(item.itemsIndex, index)
         }
@@ -74,7 +74,7 @@ DelegateModel {
     }
 
     function listSortedByDistance() {
-        for (var i = 0; i < items.count - 1; i++) {
+        for (let i = 0; i < items.count - 1; i++) {
             if (sorting.lessThan[main.sortDistance](items.get(i + 1).model , items.get(i).model)) {
                 return false
             }

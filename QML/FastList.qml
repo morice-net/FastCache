@@ -180,7 +180,7 @@ Rectangle {
 
     function createAllSelectedInList(flag) {
         var selected = []
-        for (var i = 0; i < cachesSingleList.caches.length; i++) {
+        for (let i = 0; i < cachesSingleList.caches.length; i++) {
             selected.push(flag)
         }
         console.log("selected in list:  " + selected)
@@ -189,7 +189,7 @@ Rectangle {
 
     function listGeocodesOnList() {
         var listGeocodes = []
-        for (var i = 0; i <selectedInList.length ; i++) {
+        for (let i = 0; i <selectedInList.length ; i++) {
             if(listCaches[i].geocode.substring(0,2) === "GC" && selectedInList[i])
                 listGeocodes.push(listCaches[i].geocode)
         }
@@ -198,7 +198,7 @@ Rectangle {
 
     function listIdsLabCachesOnList() {
         var listIds = []
-        for (var i = 0; i <selectedInList.length ; i++) {
+        for (let i = 0; i <selectedInList.length ; i++) {
             if(listCaches[i].geocode.substring(0,2) !== "GC" && selectedInList[i])
                 listIds.push(listCaches[i].geocode)
         }
@@ -207,7 +207,7 @@ Rectangle {
 
     function listLatitudesLabCachesOnList() {
         var listLatitudes = []
-        for (var i = 0; i <selectedInList.length ; i++) {
+        for (let i = 0; i <selectedInList.length ; i++) {
             if(listCaches[i].geocode.substring(0,2) !== "GC" && selectedInList[i])
                 listLatitudes.push(listCaches[i].lat)
         }
@@ -216,7 +216,7 @@ Rectangle {
 
     function listLongitudesLabCachesOnList() {
         var listLongitudes = []
-        for (var i = 0; i <selectedInList.length ; i++) {
+        for (let i = 0; i <selectedInList.length ; i++) {
             if(listCaches[i].geocode.substring(0,2) !== "GC" && selectedInList[i])
                 listLongitudes.push(listCaches[i].lon)
         }
@@ -226,7 +226,7 @@ Rectangle {
 
     function listAllCodesOnList() {
         var list = []
-        for (var i = 0; i <selectedInList.length ; i++) {
+        for (let i = 0; i <selectedInList.length ; i++) {
             if(selectedInList[i])
                 list.push(listCaches[i].geocode)
         }

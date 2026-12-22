@@ -268,7 +268,7 @@ Map {
     function updateCachesOnMap(caches) {
         while(fastMap.currentCacheIndex < caches.length) {
             if (caches[fastMap.currentCacheIndex].lat !== "" && caches[fastMap.currentCacheIndex].lon !== "") {
-                var itemMap = Qt.createQmlObject('FastMapItem {}', map)
+                let itemMap = Qt.createQmlObject('FastMapItem {}', map)
                 itemMap.index = fastMap.currentCacheIndex
                 cacheItems.push(itemMap)
                 itemMap.z = 1
@@ -296,8 +296,8 @@ Map {
 
     // waypoints cache on map
     function addWaypointsCacheOnMap() {
-        for (var i = 0; i < fullCache.wptsComment.length; i++) {
-            var waypoint = Qt.createQmlObject('import QtLocation ; MapWaypoint {}', map)
+        for (let i = 0; i < fullCache.wptsComment.length; i++) {
+            let waypoint = Qt.createQmlObject('import QtLocation ; MapWaypoint {}', map)
             waypoint.index = i
             waypoint.z = 1
             waypointCacheItems.push(waypoint)
@@ -312,8 +312,8 @@ Map {
 
     // user waypoints cache on map
     function addUserWaypointsCacheOnMap() {
-        for (var i = 0; i < fullCache.userWptsCode.length; i++) {
-            var userWaypoint = Qt.createQmlObject('import QtLocation ; MapUserWaypoint {}', map)
+        for (let i = 0; i < fullCache.userWptsCode.length; i++) {
+            let userWaypoint = Qt.createQmlObject('import QtLocation ; MapUserWaypoint {}', map)
             userWaypoint.index = i
             userWaypoint.z = 1
             userWaypointCacheItems.push(userWaypoint)
@@ -328,7 +328,7 @@ Map {
 
     // Makes a single cache visible on the map if flag is true, makes all caches visible if not.
     function oneCacheOnMap(geocode , flag) {
-        for (var i = 0; i < cacheItems.length; i++) {
+        for (let i = 0; i < cacheItems.length; i++) {
             if(cacheItems[i].geocode !== geocode)
                 cacheItems[i].visible = !flag
         }
@@ -337,7 +337,7 @@ Map {
     // Makes all cache circles visible on the map if flag is true, makes all cache circles invisible if not
     function allCirclesOnMap(flag) {
         if(settings.circlesCaches)  {
-            for (var i = 0; i < cacheItems.length; i++) {
+            for (let i = 0; i < cacheItems.length; i++) {
                 circleCacheItems[i].visible = flag
             }
         }

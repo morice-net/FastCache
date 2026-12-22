@@ -151,7 +151,7 @@ Item {
 
     function imagesLog(logIndex) {
         var visible =[];
-        for (var i = 0; i < fullCache.imagesName.length; i++) {
+        for (let i = 0; i < fullCache.imagesName.length; i++) {
             if( i < fullCache.cacheImagesIndex[logIndex]){
                 visible.push(false) ;
             } else {
