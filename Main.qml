@@ -1,3 +1,5 @@
+// qmllint disable unqualified
+
 import QtQuick
 import QtQuick.Window
 import QtPositioning
@@ -104,8 +106,6 @@ Window {
                 } else {
                     main.speed = 0
                 }
-                Functions.updateMode()
-                Functions.calculateGpsHeading()
                 main.positionUpdated() //signal
                 Functions.updateMode() // mode gps or magnetic compass
                 Functions.calculateGpsHeading()  // Updates gpsHeading
@@ -241,6 +241,7 @@ Window {
                 anchors.fill: parent
                 active: webContainer.visible
                 sourceComponent: webComponent
+                property url targetUrl: ""
             }
 
             Component {
@@ -265,11 +266,8 @@ Window {
         Connector {
             id: connector
             onLogOn: (authUrl) => {
+                         webLoader.targetUrl = authUrl
                          webContainer.visible = true
-                         Qt.callLater(() => {
-                                          if (webLoader.item)
-                                          webLoader.item.url = authUrl
-                                      })
                      }
             onLoginProcedureDone: userInfo.sendRequest(connector.tokenKey, getTravelbugUser)
             onExpiresAtChanged: settings.expiresAt = expiresAt
@@ -511,10 +509,9 @@ Window {
                 }
                 // if it is a registered cache and logType=2(found), mark found on list and map.
                 if(fullCache.registered && sendEditUserLog.logTypeResponse === 2 && sendEditUserLog.parsingCompleted) {
-                    var fav = sendEditUserLog.favorited
+                    let fav = fullCache.favorited
                     sqliteStorage.updateFullCacheColumnsFoundJson("fullcache", fullCache.geocode, true, fullCachesRecorded.markFoundInJson(
                                                                       sqliteStorage.readColumnJson("fullcache", fullCache.geocode), new Date().toISOString(), fav))
-                    fullCache.favorited = fav
                 }
             }
             onCodeLogChanged: {
@@ -544,12 +541,12 @@ Window {
                     sqliteStorage.deleteObject("cacheslog", fullCache.geocode)
 
                     // Send list of travelbugs
-                    var   tbCode;
-                    var   trackingCode;
-                    var   logType;
-                    var dateIso;
-                    var   text;
-                    for (var i = 0; i < fastCache.listTbSend.length; i++) {
+                    let   tbCode;
+                    let   trackingCode;
+                    let   logType;
+                    let dateIso;
+                    let   text;
+                    for (let i = 0; i < fastCache.listTbSend.length; i++) {
                         if(fastCache.listTbSend[i].split(',')[2] !== "0"){
                             tbCode = fastCache.listTbSend[i].split(',')[0]
                             trackingCode = fastCache.listTbSend[i].split(',')[1]
@@ -575,7 +572,7 @@ Window {
                 }
                 // if it is a registered cache and logType=2(found), mark found on list and map.
                 if(fullCache.registered && sendCacheLog.logTypeResponse === 2 && sendCacheLog.parsingCompleted) {
-                    var fav = sendCacheLog.favorited
+                    let fav = sendCacheLog.favorited
                     sqliteStorage.updateFullCacheColumnsFoundJson("fullcache", fullCache.geocode, true, fullCachesRecorded.markFoundInJson(
                                                                       sqliteStorage.readColumnJson("fullcache", fullCache.geocode), new Date().toISOString(), fav))
                     fullCache.favorited = fav
@@ -721,20 +718,24 @@ Window {
             }
         }
 
+
         Compass { // the compass sensor object
             id: compass
             active: true // turn the compass on
             dataRate: 1
+
             onConnectedToBackendChanged: {
                 main.hasCompass = connectedToBackend
                 Functions.updateMode()
             }
+
             onReadingChanged: {
-                if (!reading || reading.azimuth === undefined) {
+                let compassReading = reading as CompassReading
+                if (!compassReading) {
                     return
                 }
                 main.hasCompass = true
-                main.azimutDevice = reading.azimuth
+                main.azimutDevice = compassReading.azimuth
                 if (!main.navigationMode) {
                     Functions.calculateGpsHeading()
                 }
@@ -772,8 +773,8 @@ Window {
             id: sqliteStorage
             Component.onCompleted: {
                 // Build database
-                sqliteStorage.createTable("fullcache", "(id string primary key, name string, type int, size int, difficulty double,
-                                        terrain double, lat double, lon double, found bool, own bool, json string, userlogs string )");
+                sqliteStorage.createTable("fullcache", `(id string primary key, name string, type int, size int, difficulty double,
+                                          terrain double, lat double, lon double, found bool, own bool, json string, userlogs string )`);
                 sqliteStorage.createTable("lists", "(id integer primary key default 1  , text string)");
                 sqliteStorage.createTable("cacheslists", "(id integer primary key default 1 , list integer , code string , UNIQUE(list, code))");
                 sqliteStorage.createTable("cacheslog", "(id string primary key, json string)");
