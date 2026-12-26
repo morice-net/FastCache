@@ -24,6 +24,31 @@ Map {
 
     property geoCoordinate startCentroid  // pinchHandler
 
+    // Orienting the map using a compass
+    readonly property bool compassFollow: fastMap.compassMapButton && !fastMap.mapNorth && main.hasCompass
+    readonly property real deviceAzimuth: main.azimutDevice
+    property bool compassMoving: false
+
+    onCompassFollowChanged: compassMoving = compassFollow
+
+    // Dead zone: movement only occurs beyond 4°
+    onDeviceAzimuthChanged: {
+        if (compassFollow && Math.abs(Functions.shortestAngleDelta(map.bearing, deviceAzimuth)) > 4)
+            compassMoving = true
+    }
+
+    FrameAnimation {
+        running: map.compassFollow && map.compassMoving
+        onTriggered: {
+            const d = Functions.shortestAngleDelta(map.bearing, map.deviceAzimuth)
+            if (Math.abs(d) < 0.5) {
+                map.compassMoving = false
+                return
+            }
+            map.bearing = Functions.normalizeAngle(map.bearing + d * (1 - Math.exp(-frameTime / 0.2)))
+        }
+    }
+
     Component {
         id: fastMapItemComponent
         FastMapItem {}
@@ -97,8 +122,11 @@ Map {
     maximumZoomLevel: 19.
     onCenterChanged: {
         if(settings.circleMap) {
-            deleteCircleRadius()
-            createCircleRadius(settings.circleMapRadius)
+            if (!circleRadius) {
+                createCircleRadius(settings.circleMapRadius)
+            } else {
+                circleRadius.center = map.center
+            }
         }
     }
 
@@ -182,8 +210,9 @@ Map {
             // Map facing north
             map.bearing = 0
             fastMap.mapNorth = true
-
+            fastMap.oldMapNorth = true
             fastMap.compassMapButton = false
+
             fastMap.mapItem.oneCacheOnMap(fullCache.geocode , false) //makes all caches visible on map
             fastMap.mapItem.allCirclesOnMap(true) // makes all cache circles visible on the map
             // is cache in list of caches?
@@ -203,7 +232,7 @@ Map {
 
     FastButtonIcon {
         id: north
-        visible: fastMap.compassMapButton
+        visible: fastMap.compassMapButton && main.hasCompass
         anchors.left: parent.left
         anchors.leftMargin: 10
         anchors.top: parent.top
@@ -211,17 +240,10 @@ Map {
         sourceWidth: 20
         source: fastMap.oldMapNorth ? "../Image/" + "icon_north.png" : "../Image/" + "icon_compass.png"
         onClicked: {
-            if(fastMap.oldMapNorth) {
-                north.source = "../Image/" + "icon_compass.png"
-                fastMap.mapNorth = false
-                fastMap.oldMapNorth = fastMap.mapNorth
-                map.bearing = locationSource.azimuthTo(QtPositioning.coordinate(fastCache.goalLat , fastCache.goalLon))
-            } else {
-                north.source = "../Image/" + "icon_north.png"
-                fastMap.mapNorth = true
-                fastMap.oldMapNorth = fastMap.mapNorth
+            fastMap.mapNorth = !fastMap.mapNorth
+            fastMap.oldMapNorth = fastMap.mapNorth
+            if (fastMap.mapNorth)
                 map.bearing = 0
-            }
         }
     }
 

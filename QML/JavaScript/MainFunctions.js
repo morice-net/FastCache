@@ -240,9 +240,6 @@ function shortestAngle(from, to) {
 
 function smoothAngle(current, target, factor = 0.2) {
     let delta = shortestAngleDelta(current, target);
-    if (Math.abs(delta) > 175) {
-        delta = Math.abs(delta);
-    }
     return normalizeAngle(current + delta * factor);
 }
 

@@ -59,7 +59,7 @@ Window {
     // gps and magnetic compass
     property var locationSource: currentPosition.position.coordinate
     property bool hasCompass: true // magnetic compass or not
-    property int azimutDevice: 0  // used by magnetic compass
+    property real azimutDevice: 0  // used by magnetic compass
     property double gpsHeading: 0   // used by gps and magnetic compass
     property bool navigationMode: false   // true = GPS  false = magnetic compass
     property double speed: 0 // m/s
@@ -110,8 +110,6 @@ Window {
                 Functions.updateMode() // mode gps or magnetic compass
                 Functions.calculateGpsHeading()  // Updates gpsHeading
                 fastList.sortByDistance() // dynamically sort the list by distance if necessary
-                if(!fastMap.mapNorth)  // map not oriented to north
-                    fastMap.mapItem.bearing = currentPosition.position.coordinate.azimuthTo(QtPositioning.coordinate(fastCache.goalLat , fastCache.goalLon))
             }
         }
 
@@ -718,11 +716,10 @@ Window {
             }
         }
 
-
         Compass { // the compass sensor object
             id: compass
             active: true // turn the compass on
-            dataRate: 1
+            dataRate: 15
 
             onConnectedToBackendChanged: {
                 main.hasCompass = connectedToBackend
@@ -735,7 +732,8 @@ Window {
                     return
                 }
                 main.hasCompass = true
-                main.azimutDevice = compassReading.azimuth
+                if (!isNaN(compassReading.azimuth))
+                    main.azimutDevice = Functions.smoothAngle(main.azimutDevice, compassReading.azimuth, 0.15)
                 if (!main.navigationMode) {
                     Functions.calculateGpsHeading()
                 }
