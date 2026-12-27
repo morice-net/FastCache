@@ -31,9 +31,9 @@ Map {
 
     onCompassFollowChanged: compassMoving = compassFollow
 
-    // Dead zone: movement only occurs beyond 4°
+    // Dead zone: movement only occurs beyond 6°
     onDeviceAzimuthChanged: {
-        if (compassFollow && Math.abs(Functions.shortestAngleDelta(map.bearing, deviceAzimuth)) > 4)
+        if (compassFollow && Math.abs(Functions.shortestAngleDelta(map.bearing, deviceAzimuth)) > 6)
             compassMoving = true
     }
 
@@ -277,36 +277,34 @@ Map {
             source: "../Image/Compass/compass_mini.png"
 
             Behavior on rotation {
-                NumberAnimation {
+                RotationAnimation {
                     duration: 200
-                    onRunningChanged: {
-                        if (!running) {
-                            smallCompassNeedle.rotation = Functions.normalizeAngle(smallCompassNeedle.rotation)
-                        }
-                    }
+                    direction: RotationAnimation.Shortest
                 }
             }
         }
 
         function updateRotation() {
-            if (!littleCompass.visible || fastCache === undefined || isNaN(locationSource.latitude) || isNaN(locationSource.longitude))
+            if (!littleCompass.visible || !fastCache
+                    || isNaN(locationSource.latitude) || isNaN(locationSource.longitude))
                 return
-            let azimutToTarget = locationSource.azimuthTo(QtPositioning.coordinate(fastCache.goalLat , fastCache.goalLon))
-            if (isNaN(azimutToTarget))
+
+            const azimuth = locationSource.azimuthTo(
+                              QtPositioning.coordinate(fastCache.goalLat, fastCache.goalLon))
+            const heading = main.hasCompass ? main.azimutDevice : main.gpsHeading
+            if (isNaN(azimuth) || isNaN(heading))
                 return
-            azimutToTarget = Functions.normalizeAngle(azimutToTarget)
-            let targetCompassNeedleRotation = azimutToTarget - main.gpsHeading
-            smallCompassNeedle.rotation = Functions.shortestAngle(smallCompassNeedle.rotation, targetCompassNeedleRotation)
+
+            smallCompassNeedle.rotation = Functions.normalizeAngle(azimuth - heading)
         }
+
+        onVisibleChanged: updateRotation()
 
         Connections {
             target: main
-            function onGpsHeadingChanged() {
-                littleCompass.updateRotation()
-            }
-            function onPositionUpdated() {
-                littleCompass.updateRotation()
-            }
+            function onAzimutDeviceChanged() { littleCompass.updateRotation() }
+            function onGpsHeadingChanged() { littleCompass.updateRotation() }
+            function onPositionUpdated() { littleCompass.updateRotation() }
         }
     }
 

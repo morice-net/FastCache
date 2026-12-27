@@ -251,12 +251,18 @@ function calculateGpsBearing() {
     const currentLat = locationSource.latitude;
     const currentLon = locationSource.longitude;
 
-    if ((lastLatitude === 0 && lastLongitude === 0) ||
-            (lastLatitude === currentLat && lastLongitude === currentLon)) {
+    if (isNaN(currentLat) || isNaN(currentLon))
+        return gpsBearing;
+    if (lastLatitude === 0 && lastLongitude === 0) {
         lastLatitude = currentLat;
         lastLongitude = currentLon;
         return gpsBearing;
     }
+
+    const dy = (currentLat - lastLatitude) * 111320;
+    const dx = (currentLon - lastLongitude) * 111320 * Math.cos(currentLat * Math.PI / 180);
+    if (Math.hypot(dx, dy) < 5)
+        return gpsBearing;
     const dLon = (currentLon - lastLongitude) * Math.PI / 180;
     const lat1 = lastLatitude * Math.PI / 180;
     const lat2 = currentLat * Math.PI / 180;
