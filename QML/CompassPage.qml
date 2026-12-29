@@ -65,13 +65,9 @@ Item {
                 scale: 0.72
 
                 Behavior on rotation {
-                    NumberAnimation {
-                        duration: 200
-                        onRunningChanged: {
-                            if (!running) {
-                                compassRose.rotation = Functions.normalizeAngle(compassRose.rotation)
-                            }
-                        }
+                    RotationAnimation {
+                        duration: 100
+                        direction: RotationAnimation.Shortest
                     }
                 }
             }
@@ -83,13 +79,9 @@ Item {
                 scale: 0.72
 
                 Behavior on rotation {
-                    NumberAnimation {
-                        duration: 200
-                        onRunningChanged: {
-                            if (!running) {
-                                compassArrow.rotation = Functions.normalizeAngle(compassArrow.rotation)
-                            }
-                        }
+                    RotationAnimation {
+                        duration: 100
+                        direction: RotationAnimation.Shortest
                     }
                 }
             }
@@ -145,17 +137,14 @@ Item {
     }
 
     function updateRotation() {
-        if (!goalLocation.coordinate.isValid || isNaN(locationSource.latitude) || isNaN(locationSource.longitude))
+        if (!goalLocation.coordinate.isValid || isNaN(locationSource.latitude) || isNaN(locationSource.longitude) || isNaN(main.gpsHeading))
             return
-        let azimutToTarget = locationSource.azimuthTo(goalLocation.coordinate)
+        const azimutToTarget = locationSource.azimuthTo(goalLocation.coordinate)
         if (isNaN(azimutToTarget))
             return
-        azimutToTarget = Functions.normalizeAngle(azimutToTarget)
 
-        let targetRoseRotation = -main.gpsHeading
-        let targetArrowRotation = targetRoseRotation + azimutToTarget
-        compassRose.rotation = Functions.shortestAngle(compassRose.rotation, targetRoseRotation)
-        compassArrow.rotation = Functions.shortestAngle(compassArrow.rotation, targetArrowRotation)
+        compassRose.rotation = -main.gpsHeading
+        compassArrow.rotation = azimutToTarget - main.gpsHeading
     }
 
     function compassPageFullCache() {

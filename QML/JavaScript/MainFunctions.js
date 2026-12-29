@@ -226,6 +226,7 @@ function keyBackEscape() {
 }
 
 // used by magnetic compass and gps
+
 function normalizeAngle(angle) {
     return ((angle % 360) + 360) % 360;
 }
@@ -244,7 +245,10 @@ function smoothAngle(current, target, factor = 0.2) {
 }
 
 function updateMode() {
-    navigationMode = !hasCompass || speed > speedThreshold;
+    if (!hasCompass || speed > speedThreshold + 0.3)
+        navigationMode = true;
+    else if (speed < speedThreshold - 0.3)
+        navigationMode = false;
 }
 
 function calculateGpsBearing() {

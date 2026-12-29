@@ -278,27 +278,22 @@ Map {
 
             Behavior on rotation {
                 RotationAnimation {
-                    duration: 200
+                    duration: 100
                     direction: RotationAnimation.Shortest
                 }
             }
         }
 
         function updateRotation() {
-            if (!littleCompass.visible || !fastCache
-                    || isNaN(locationSource.latitude) || isNaN(locationSource.longitude))
+            if (!littleCompass.visible || !fastCache || isNaN(locationSource.latitude) || isNaN(locationSource.longitude))
                 return
-
-            const azimuth = locationSource.azimuthTo(
-                              QtPositioning.coordinate(fastCache.goalLat, fastCache.goalLon))
-            const heading = main.hasCompass ? main.azimutDevice : main.gpsHeading
-            if (isNaN(azimuth) || isNaN(heading))
+            const azimuth = locationSource.azimuthTo(QtPositioning.coordinate(fastCache.goalLat, fastCache.goalLon))
+            if (isNaN(azimuth) || isNaN(main.gpsHeading))
                 return
-
-            smallCompassNeedle.rotation = Functions.normalizeAngle(azimuth - heading)
+            smallCompassNeedle.rotation = azimuth - main.gpsHeading
         }
 
-        onVisibleChanged: updateRotation()
+        onVisibleChanged: if (visible) updateRotation()
 
         Connections {
             target: main

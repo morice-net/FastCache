@@ -224,27 +224,20 @@ Rectangle {
             source: "../Image/Compass/compass_mini.png"
 
             Behavior on rotation {
-                NumberAnimation {
-                    duration: 200
-                    onRunningChanged: {
-                        if (!running) {
-                            smallCompassNeedle.rotation = Functions.normalizeAngle(smallCompassNeedle.rotation)
-                        }
-                    }
+                RotationAnimation {
+                    duration: 100
+                    direction: RotationAnimation.Shortest
                 }
             }
         }
 
         function updateRotation() {
-            if (!selectedCacheItem.visible || !selectedCache || !selectedCacheLocation.coordinate.isValid ||
-                    isNaN(locationSource.latitude) || isNaN(locationSource.longitude))
+            if (!selectedCache || !selectedCacheLocation.coordinate.isValid || isNaN(locationSource.latitude) || isNaN(locationSource.longitude) ||  isNaN(main.gpsHeading))                  // MODIFIÉ
                 return
-            let azimutToTarget = locationSource.azimuthTo(selectedCacheLocation.coordinate)
-            if (isNaN(azimutToTarget))
+            const azimut = locationSource.azimuthTo(selectedCacheLocation.coordinate)
+            if (isNaN(azimut))
                 return
-            azimutToTarget = Functions.normalizeAngle(azimutToTarget)
-            let targetCompassNeedleRotation = azimutToTarget - main.gpsHeading
-            smallCompassNeedle.rotation = Functions.shortestAngle(smallCompassNeedle.rotation, targetCompassNeedleRotation)
+            smallCompassNeedle.rotation = azimut - main.gpsHeading
         }
 
         Connections {
