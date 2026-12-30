@@ -1,6 +1,7 @@
 // qmllint disable unqualified
 
 import QtQuick
+import  FastCache
 
 import "JavaScript/Palette.js" as Palette
 
@@ -98,10 +99,7 @@ Item {
 
                         MouseArea {
                             anchors.fill: parent
-                            onPressAndHold: {
-                                translateText.open()
-                                translate = fullCache.wptsDescription[index]
-                            }
+                            onPressAndHold: Translator.popup(fullCache.wptsDescription[index])
                         }
                     }
 
@@ -197,10 +195,7 @@ Item {
 
                         MouseArea {
                             anchors.fill: parent
-                            onPressAndHold: {
-                                translateText.open()
-                                translate = fullCache.wptsComment[index]
-                            }
+                            onPressAndHold: Translator.popup(fullCache.wptsComment[index])
                         }
                     }
 

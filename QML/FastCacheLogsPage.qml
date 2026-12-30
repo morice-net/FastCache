@@ -2,6 +2,7 @@
 
 import QtQuick
 import QtQuick.Controls
+import FastCache
 
 import "JavaScript/Palette.js" as Palette
 
@@ -137,10 +138,7 @@ Item {
 
                             MouseArea {
                                 anchors.fill: parent
-                                onPressAndHold: {
-                                    translateText.open()
-                                    translate = fullCache.logs[index]
-                                }
+                                onPressAndHold: Translator.popup(fullCache.logs[index])
                             }
                         }
                     }

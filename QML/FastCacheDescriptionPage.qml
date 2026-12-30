@@ -3,6 +3,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtWebView
+import FastCache
 
 import "JavaScript/Palette.js" as Palette
 
@@ -78,16 +79,6 @@ Item {
                     }
                 }
 
-                FastButton {
-                    id: buttonTraduct
-                    text: "traduire"
-                    font.pointSize: 13
-                    onClicked: {
-                        translateText.open()
-                        translate = descriptionText
-                    }
-                }
-
                 Button {
                     id: buttonForward
                     icon.source: "../Image/forward.png"
@@ -152,8 +143,7 @@ Item {
                 Item {
                     id: webContainer
                     anchors.fill: parent
-                    visible: fastMenu.isMenuVisible() || userSettings.isMenuVisible() || cachesRecordedLists.opened || fullCache.type === "labCache"  ||
-                             translateText.opened ? false : true
+                    visible: fastMenu.isMenuVisible() || userSettings.isMenuVisible() || cachesRecordedLists.opened || fullCache.type === "labCache" ? false : true
 
                     Loader {
                         id: webLoader
@@ -250,10 +240,7 @@ Item {
                     onClicked: {
                         codedHint = !codedHint
                     }
-                    onPressAndHold: {
-                        translateText.open()
-                        translate = hint.text
-                    }
+                    onPressAndHold: Translator.popup(hint.text)
                 }
                 onVisibleChanged: codedHint = true
             }

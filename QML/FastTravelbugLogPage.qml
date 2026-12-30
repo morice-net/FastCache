@@ -1,7 +1,8 @@
 // qmllint disable unqualified
 
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls as QQC
+import FastCache
 
 import "JavaScript/Palette.js" as Palette
 
@@ -134,9 +135,8 @@ Item {
                 }
             }
 
-            TextArea {
+            QQC.TextArea {
                 id: message
-                text: translate
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: logPage.width * 0.9
                 font.family: localFont.name
@@ -149,10 +149,7 @@ Item {
                 cursorDelegate : CursorRectangle {
                     height : 40
                 }
-                onPressAndHold: {
-                    translateText.open()
-                    translate = message.text
-                }
+                onPressAndHold:Translator.popup(message.text)
             }
 
             Text {
@@ -164,7 +161,7 @@ Item {
                 text: "Code de suivi:"
             }
 
-            TextField {
+            QQC.TextField {
                 id: trackingCode
                 visible:(typeLog !== 4 && travelbug.tbStatus !== 0)
                 anchors.horizontalCenter: parent.horizontalCenter

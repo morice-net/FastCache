@@ -2,39 +2,20 @@
 #define TRANSLATOR_H
 
 #include <QObject>
-#include <QNetworkReply>
-
-#include "appconfig.h"
-
-#include <QtQml>
+#include <QString>
+#include <QtQml/qqmlregistration.h>
 
 class Translator : public QObject
 {
     Q_OBJECT
     QML_ELEMENT
-
-    Q_PROPERTY(QString translateText READ translateText WRITE setTranslateText NOTIFY translateTextChanged)
+    QML_SINGLETON
 
 public:
-    explicit Translator(QObject *parent = nullptr);
-    ~Translator();
+    explicit Translator(QObject *parent = nullptr) : QObject(parent) {}
 
-    Q_INVOKABLE void translate(const QString &text, const QString &targetLang, const QString &sourceLang);
-
-    QString translateText() const;
-    void setTranslateText(const QString &text);
-
-signals:
-    void translateTextChanged();
-
-private slots:
-    void onTranslationFinished(QNetworkReply *reply);
-
-private:
-    QString m_translateText;
-    QString m_apiKey;
-
-    QNetworkAccessManager *manager;
+    Q_INVOKABLE void traduct(const QString &texte);
+    Q_INVOKABLE void popup(const QString &texte);
 };
 
-#endif // TRANSLATOR_H
+#endif

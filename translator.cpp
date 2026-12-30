@@ -1,82 +1,45 @@
 #include "translator.h"
-
-#include <QCoreApplication>
-#include <QNetworkAccessManager>
-#include <QNetworkRequest>
-#include <QJsonDocument>
-#include <QJsonObject>
-#include <QJsonArray>
-#include <QUrlQuery>
 #include <QDebug>
 
-Translator::Translator(QObject *parent)
-    : QObject(parent)
-    ,m_translateText("")
+#ifdef Q_OS_ANDROID
+#include <QCoreApplication>
+#include <QJniObject>
+
+static void send(const char *action, const char *extra, const QString &texte)
 {
-    manager = new QNetworkAccessManager(this);
-    QObject::connect(manager, &QNetworkAccessManager::finished, this, &Translator::onTranslationFinished);    
+    QJniObject intent("android/content/Intent", "(Ljava/lang/String;)V",
+                      QJniObject::fromString(action).object<jstring>());
+
+    intent.callObjectMethod("setType",
+                            "(Ljava/lang/String;)Landroid/content/Intent;",
+                            QJniObject::fromString("text/plain").object<jstring>());
+
+    intent.callObjectMethod("putExtra",
+                            "(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;",
+                            QJniObject::fromString(extra).object<jstring>(),
+                            QJniObject::fromString(texte).object<jstring>());
+
+    intent.callObjectMethod("setPackage",
+                            "(Ljava/lang/String;)Landroid/content/Intent;",
+                            QJniObject::fromString("com.google.android.apps.translate").object<jstring>());
+
+    QJniObject contexte = QNativeInterface::QAndroidApplication::context();
+    contexte.callMethod<void>("startActivity", "(Landroid/content/Intent;)V",
+                              intent.object());
+}
+#endif
+
+void Translator::traduct(const QString &texte){
+
+#ifdef Q_OS_ANDROID
+    send("android.intent.action.SEND", "android.intent.extra.TEXT", texte);
+#endif
 }
 
-Translator::~Translator()
-{
-    delete manager;
+void Translator::popup(const QString &texte){
+
+#ifdef Q_OS_ANDROID
+    send("android.intent.action.PROCESS_TEXT",
+         "android.intent.extra.PROCESS_TEXT", texte);
+#endif
 }
-
-void Translator::translate(const QString &text, const QString &targetLang, const QString &sourceLang )
-{
-    // URL Configuration
-    QUrl url("https://translation.googleapis.com/language/translate/v2");
-    QUrlQuery query;
-    query.addQueryItem("key", AppConfig::googleTranslateApiKey());
-    query.addQueryItem("key", m_apiKey);
-    url.setQuery(query);
-
-    // Preparing JSON data
-    QJsonObject requestBody;
-    requestBody["q"] = text;
-    requestBody["target"] = targetLang;
-    if (!sourceLang.isEmpty()) {
-        requestBody["source"] = sourceLang;
-    }
-    requestBody["format"] = "text"; // Text format
-
-    QJsonDocument doc(requestBody);
-    QByteArray jsonData = doc.toJson();    
-    QNetworkRequest request(url);
-    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");    
-    manager->post(request, jsonData);
-}
-
-void Translator::onTranslationFinished(QNetworkReply *reply) {
-    if (reply->error() == QNetworkReply::NoError) {
-        QByteArray response = reply->readAll();
-        QJsonDocument jsonDoc = QJsonDocument::fromJson(response);
-        QJsonObject jsonObj = jsonDoc.object();
-        const QJsonArray translations = jsonObj.value("data").toObject().value("translations").toArray();
-        if (!translations.isEmpty()) {
-            const QString translatedText = translations.at(0).toObject().value("translatedText").toString();
-            setTranslateText(translatedText);
-        } else {
-            setTranslateText("Aucune traduction trouvée");
-        }
-    } else {
-        setTranslateText("Erreur réseau: " + reply->errorString());
-    }
-    reply->deleteLater();
-}
-
-/** Getters & Setters **/
-
-QString Translator::translateText() const
-{
-    return m_translateText;
-}
-
-void Translator::setTranslateText(const QString &text)
-{
-    m_translateText = text;
-    emit translateTextChanged();
-}
-
-
-

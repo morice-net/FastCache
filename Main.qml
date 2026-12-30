@@ -68,8 +68,6 @@ Window {
     property double lastLongitude: 0
     property double gpsBearing: 0
 
-    property string translate: "" // used to translate text
-
     // Manage key back and escape
     Shortcut {
         sequence: "Escape"
@@ -93,8 +91,6 @@ Window {
         anchors.fill: parent
 
         FastSettings { id: settings }
-
-        Translate { id: translateText }
 
         PositionSource {
             id: currentPosition

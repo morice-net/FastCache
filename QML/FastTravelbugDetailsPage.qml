@@ -1,6 +1,7 @@
 // qmllint disable unqualified
 
 import QtQuick
+import FastCache
 
 import "JavaScript/Palette.js" as Palette
 
@@ -230,117 +231,110 @@ Item {
 
                 MouseArea {
                     anchors.fill: parent
-                    onPressAndHold: {
-                        translateText.open()
-                        translate = travelbug.goal
-                    }
+                    onPressAndHold: Translator.popup(travelbug.goal)
                 }
             }
+        }
 
-            Rectangle {
-                id: separator2
-                visible:travelbug.description.length !== 0
-                width: parent.width
-                height: 2
-                color: Palette.white()
-                radius:10
+        Rectangle {
+            id: separator2
+            visible:travelbug.description.length !== 0
+            width: parent.width
+            height: 2
+            color: Palette.white()
+            radius:10
+        }
+
+        Text {
+            id:description
+            visible:travelbug.description.length !== 0
+            width: parent.width
+            y: separator2.y + 10
+            font.family: localFont.name
+            leftPadding: 15
+            font.pointSize: 14
+            text: "DESCRIPTION"
+            color: Palette.silver()
+        }
+
+        Text {
+            id:descriptionText
+            visible:travelbug.description.length !== 0
+            width: fastTravelbugDetailsPage.width * 0.98
+            x: fastTravelbugDetailsPage.width * 0.01
+            y: description.y + 30
+            font.family: localFont.name
+            color: Palette.white()
+            textFormat: Qt.RichText
+            wrapMode: Text.Wrap
+            font.pointSize: 14
+            onLinkActivated: Qt.openUrlExternally(link)
+            text: travelbug.description
+
+            MouseArea {
+                anchors.fill: parent
+                onPressAndHold:  Translator.popup(travelbug.description)
             }
 
-            Text {
-                id:description
-                visible:travelbug.description.length !== 0
-                width: parent.width
-                y: separator2.y + 10
-                font.family: localFont.name
-                leftPadding: 15
-                font.pointSize: 14
-                text: "DESCRIPTION"
-                color: Palette.silver()
-            }
+        }
 
-            Text {
-                id:descriptionText
-                visible:travelbug.description.length !== 0
-                width: fastTravelbugDetailsPage.width * 0.98
-                x: fastTravelbugDetailsPage.width * 0.01
-                y: description.y + 30
-                font.family: localFont.name
-                color: Palette.white()
-                textFormat: Qt.RichText
-                wrapMode: Text.Wrap
-                font.pointSize: 14
-                onLinkActivated: Qt.openUrlExternally(link)
-                text: travelbug.description
+        Rectangle {
+            id: separator3
+            visible:travelbug.imagesName.length !== 0
+            width: parent.width
+            height: 2
+            color: Palette.white()
+            radius:10
+        }
 
-                MouseArea {
-                    anchors.fill: parent
-                    onPressAndHold: {
-                        translateText.open()
-                        translate = travelbug.description
+        Text {
+            id: images
+            visible:travelbug.imagesName.length !== 0
+            width: parent.width
+            y: separator3.y + 10
+            font.family: localFont.name
+            leftPadding: 15
+            font.pointSize: 14
+            text: "IMAGES"
+            color: Palette.silver()
+        }
+
+        // images
+        Repeater{
+            id: imageRepeater
+            model: travelbug.imagesUrl.length
+
+            Column{
+
+                Text {
+                    width: parent.width * 0.8
+                    x: 10
+                    visible: travelbug.imagesName[index] !== ""
+                    text: travelbug.imagesName[index]
+                    font.family: localFont.name
+                    textFormat: Qt.RichText
+                    font.bold: true
+                    font.pointSize: 15
+                    color: Palette.white()
+                    wrapMode: Text.Wrap
+
+                    MouseArea {
+                        anchors.fill: parent
+                        onPressAndHold: Translator.popup(travelbug.imagesName[index])
                     }
                 }
-            }
 
-            Rectangle {
-                id: separator3
-                visible:travelbug.imagesName.length !== 0
-                width: parent.width
-                height: 2
-                color: Palette.white()
-                radius:10
-            }
-
-            Text {
-                id: images
-                visible:travelbug.imagesName.length !== 0
-                width: parent.width
-                y: separator3.y + 10
-                font.family: localFont.name
-                leftPadding: 15
-                font.pointSize: 14
-                text: "IMAGES"
-                color: Palette.silver()
-            }
-
-            // images
-            Repeater{
-                id: imageRepeater
-                model: travelbug.imagesUrl.length
-
-                Column{
-
-                    Text {
-                        width: parent.width * 0.8
-                        x: 10
-                        visible: travelbug.imagesName[index] !== ""
-                        text: travelbug.imagesName[index]
-                        font.family: localFont.name
-                        textFormat: Qt.RichText
-                        font.bold: true
-                        font.pointSize: 15
-                        color: Palette.white()
-                        wrapMode: Text.Wrap
-
-                        MouseArea {
-                            anchors.fill: parent
-                            onPressAndHold: {
-                                translateText.open()
-                                translate = travelbug.imagesName[index]
-                            }
-                        }
-                    }
-
-                    Image {
-                        id: image
-                        source: travelbug.imagesUrl[index]
-                        sourceSize.width: fastTravelbugDetailsPage.width * 0.98
-                        x: (fastTravelbugDetailsPage.width - image.width) / 2
-                        clip: true
-                    }
+                Image {
+                    id: image
+                    source: travelbug.imagesUrl[index]
+                    sourceSize.width: fastTravelbugDetailsPage.width * 0.98
+                    x: (fastTravelbugDetailsPage.width - image.width) / 2
+                    clip: true
                 }
             }
         }
     }
+
 
     // location of travelbug
     function tbLocation() {

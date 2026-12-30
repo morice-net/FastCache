@@ -2,6 +2,7 @@
 
 import QtQuick
 import QtQuick.Controls
+import FastCache
 
 import "JavaScript/Palette.js" as Palette
 
@@ -127,7 +128,6 @@ Item {
 
             TextArea {
                 id: message
-                text: translate
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: logPage.width * 0.9
                 font.family: localFont.name
@@ -141,10 +141,7 @@ Item {
                 cursorDelegate : CursorRectangle {
                     height : 40
                 }
-                onPressAndHold: {
-                    translateText.open()
-                    translate = message.text
-                }
+                onPressAndHold: Translator.popup(message.text)
             }
 
             CheckBox {

@@ -131,10 +131,7 @@ Item  {
 
                             MouseArea {
                                 anchors.fill: parent
-                                onPressAndHold: {
-                                    translateText.open()
-                                    translate = listLogs[index]
-                                }
+                                onPressAndHold: Translator.traduct(listLogs[index])
                             }
                         }
 
