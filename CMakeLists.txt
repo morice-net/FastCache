@@ -138,7 +138,6 @@ qt_add_qml_module(appFastCache
     QML/SelectedCacheItem.qml
     QML/SureQuit.qml
     QML/TabViewRecordedCaches.qml
-    QML/TextField.qml
     QML/Toast.qml
     QML/TravelsbugUser.qml
     QML/UserSettings.qml
@@ -167,6 +166,7 @@ qt_add_qml_module(appFastCache
     Image/icon_addText.png
     Image/icon_north.png
     Image/icon_photo.png
+    Image/icon_googleTraduct.png
     Image/icon_update.png
     Image/labCache.png
     Image/magnifying-glass.png
@@ -302,8 +302,7 @@ qt_add_qml_module(appFastCache
     QML/JavaScript/Palette.js
     QML/JavaScript/helper.js
 
-    Ressources/DellaRespira-Regular.ttf
-    Image/icon_googleTraduct.png
+    Ressources/DellaRespira-Regular.ttf    
 )
 
 if(ANDROID)

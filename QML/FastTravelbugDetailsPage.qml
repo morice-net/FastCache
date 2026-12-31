@@ -275,7 +275,6 @@ Item {
                 anchors.fill: parent
                 onPressAndHold:  Translator.popup(travelbug.description)
             }
-
         }
 
         Rectangle {

@@ -1,7 +1,7 @@
 // qmllint disable unqualified
 
 import QtQuick
-import QtQuick.Controls as QQC
+import QtQuick.Controls
 import FastCache
 
 import "JavaScript/Palette.js" as Palette
@@ -135,7 +135,7 @@ Item {
                 }
             }
 
-            QQC.TextArea {
+            TextArea {
                 id: message
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: logPage.width * 0.9
@@ -161,7 +161,7 @@ Item {
                 text: "Code de suivi:"
             }
 
-            QQC.TextField {
+            TextField {
                 id: trackingCode
                 visible:(typeLog !== 4 && travelbug.tbStatus !== 0)
                 anchors.horizontalCenter: parent.horizontalCenter
