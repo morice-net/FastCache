@@ -79,6 +79,16 @@ Item {
                     }
                 }
 
+                Image {
+                    id: imageTraduct
+                    source: "../Image/icon_googleTraduct.png"
+
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: Translator.traduct(htmlToText(descriptionText))
+                    }
+                }
+
                 Button {
                     id: buttonForward
                     icon.source: "../Image/forward.png"
@@ -332,5 +342,21 @@ Item {
         fullCache.setListVisibleImages(visible);
         console.log("Images index:  " + fullCache.cacheImagesIndex)
         console.log("Visible Images:  " + fullCache.listVisibleImages)
+    }
+
+    function htmlToText(html) {
+        return html
+        .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, "")
+        .replace(/\s+/g, " ")
+        .replace(/<br\s*\/?>|<\/(p|div|li|h[1-6]|tr)>/gi, "\n")
+        .replace(/<[^>]+>/g, "")
+        .replace(/&nbsp;/g, " ")
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
+        .replace(/&quot;/g, "\"")
+        .replace(/&#39;/g, "'")
+        .replace(/&#(\d+);/g, function(m, n) { return String.fromCodePoint(Number(n)) })
+        .replace(/&amp;/g, "&")
+        .trim()
     }
 }

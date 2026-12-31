@@ -335,7 +335,6 @@ Item {
         }
     }
 
-
     // location of travelbug
     function tbLocation() {
         if(travelbug.tbStatus === 0)

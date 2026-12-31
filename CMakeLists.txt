@@ -302,7 +302,8 @@ qt_add_qml_module(appFastCache
     QML/JavaScript/Palette.js
     QML/JavaScript/helper.js
 
-    Ressources/DellaRespira-Regular.ttf    
+    Ressources/DellaRespira-Regular.ttf
+    Image/icon_googleTraduct.png
 )
 
 if(ANDROID)
