@@ -146,6 +146,11 @@ Item {
                         font.family: localFont.name
                         font.pointSize: 15
                         color: Palette.black()
+
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: Translator.traduct(htmlToText(descriptionText))
+                        }
                     }
                 }
 
